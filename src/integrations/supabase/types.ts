@@ -14,6 +14,102 @@ export type Database = {
   }
   public: {
     Tables: {
+      announcements: {
+        Row: {
+          content: Json
+          created_at: string
+          display_type: string
+          id: string
+          is_active: boolean
+          target: string
+          title: string
+          updated_at: string
+          valid_from: string | null
+          valid_until: string | null
+          views: number
+        }
+        Insert: {
+          content?: Json
+          created_at?: string
+          display_type?: string
+          id?: string
+          is_active?: boolean
+          target?: string
+          title: string
+          updated_at?: string
+          valid_from?: string | null
+          valid_until?: string | null
+          views?: number
+        }
+        Update: {
+          content?: Json
+          created_at?: string
+          display_type?: string
+          id?: string
+          is_active?: boolean
+          target?: string
+          title?: string
+          updated_at?: string
+          valid_from?: string | null
+          valid_until?: string | null
+          views?: number
+        }
+        Relationships: []
+      }
+      coupons: {
+        Row: {
+          applies_to: string
+          category_ids: string[] | null
+          code: string
+          created_at: string
+          discount_type: string
+          discount_value: number
+          id: string
+          is_active: boolean
+          max_uses: number
+          product_ids: string[] | null
+          total_used: number
+          updated_at: string
+          uses_per_customer: number
+          valid_from: string | null
+          valid_until: string | null
+        }
+        Insert: {
+          applies_to?: string
+          category_ids?: string[] | null
+          code: string
+          created_at?: string
+          discount_type: string
+          discount_value: number
+          id?: string
+          is_active?: boolean
+          max_uses?: number
+          product_ids?: string[] | null
+          total_used?: number
+          updated_at?: string
+          uses_per_customer?: number
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          applies_to?: string
+          category_ids?: string[] | null
+          code?: string
+          created_at?: string
+          discount_type?: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean
+          max_uses?: number
+          product_ids?: string[] | null
+          total_used?: number
+          updated_at?: string
+          uses_per_customer?: number
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Relationships: []
+      }
       help_articles: {
         Row: {
           category_id: string
@@ -109,6 +205,7 @@ export type Database = {
           login: string | null
           order_id: string | null
           password: string | null
+          product_id: string | null
           product_image: string | null
           product_name: string
           serial_key: string | null
@@ -124,6 +221,7 @@ export type Database = {
           login?: string | null
           order_id?: string | null
           password?: string | null
+          product_id?: string | null
           product_image?: string | null
           product_name: string
           serial_key?: string | null
@@ -139,6 +237,7 @@ export type Database = {
           login?: string | null
           order_id?: string | null
           password?: string | null
+          product_id?: string | null
           product_image?: string | null
           product_name?: string
           serial_key?: string | null
@@ -154,46 +253,278 @@ export type Database = {
             referencedRelation: "orders"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "keys_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
         ]
       }
       orders: {
         Row: {
           amount_paid: number
+          coupon_id: string | null
           created_at: string
+          discount_amount: number | null
           id: string
+          internal_notes: string | null
+          ip_address: string | null
+          key_id: string | null
           order_code: string
+          original_amount: number | null
+          payment_id: string | null
           payment_method: string | null
+          product_id: string | null
           product_image: string | null
           product_name: string
+          refunded_at: string | null
           status: string
           updated_at: string
           user_id: string
         }
         Insert: {
           amount_paid?: number
+          coupon_id?: string | null
           created_at?: string
+          discount_amount?: number | null
           id?: string
+          internal_notes?: string | null
+          ip_address?: string | null
+          key_id?: string | null
           order_code: string
+          original_amount?: number | null
+          payment_id?: string | null
           payment_method?: string | null
+          product_id?: string | null
           product_image?: string | null
           product_name: string
+          refunded_at?: string | null
           status?: string
           updated_at?: string
           user_id: string
         }
         Update: {
           amount_paid?: number
+          coupon_id?: string | null
           created_at?: string
+          discount_amount?: number | null
           id?: string
+          internal_notes?: string | null
+          ip_address?: string | null
+          key_id?: string | null
           order_code?: string
+          original_amount?: number | null
+          payment_id?: string | null
           payment_method?: string | null
+          product_id?: string | null
           product_image?: string | null
           product_name?: string
+          refunded_at?: string | null
           status?: string
           updated_at?: string
           user_id?: string
         }
+        Relationships: [
+          {
+            foreignKeyName: "orders_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_key_id_fkey"
+            columns: ["key_id"]
+            isOneToOne: false
+            referencedRelation: "product_keys"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_categories: {
+        Row: {
+          created_at: string
+          icon: string | null
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          icon?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          icon?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          sort_order?: number
+          updated_at?: string
+        }
         Relationships: []
+      }
+      product_keys: {
+        Row: {
+          created_at: string
+          delivered_at: string | null
+          delivered_to: string | null
+          extra_info: string | null
+          id: string
+          internal_note: string | null
+          key_type: string
+          link_url: string | null
+          login: string | null
+          order_id: string | null
+          password: string | null
+          product_id: string
+          serial_key: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          delivered_at?: string | null
+          delivered_to?: string | null
+          extra_info?: string | null
+          id?: string
+          internal_note?: string | null
+          key_type: string
+          link_url?: string | null
+          login?: string | null
+          order_id?: string | null
+          password?: string | null
+          product_id: string
+          serial_key?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          delivered_at?: string | null
+          delivered_to?: string | null
+          extra_info?: string | null
+          id?: string
+          internal_note?: string | null
+          key_type?: string
+          link_url?: string | null
+          login?: string | null
+          order_id?: string | null
+          password?: string | null
+          product_id?: string
+          serial_key?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_keys_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_keys_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          category_id: string | null
+          created_at: string
+          delivery_type: string
+          description: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean
+          is_featured: boolean
+          is_unlimited: boolean
+          max_devices: number | null
+          name: string
+          original_price: number | null
+          sale_price: number
+          short_description: string | null
+          slug: string
+          tags: string[] | null
+          total_sales: number
+          updated_at: string
+          warranty_days: number
+        }
+        Insert: {
+          category_id?: string | null
+          created_at?: string
+          delivery_type?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          is_featured?: boolean
+          is_unlimited?: boolean
+          max_devices?: number | null
+          name: string
+          original_price?: number | null
+          sale_price?: number
+          short_description?: string | null
+          slug: string
+          tags?: string[] | null
+          total_sales?: number
+          updated_at?: string
+          warranty_days?: number
+        }
+        Update: {
+          category_id?: string | null
+          created_at?: string
+          delivery_type?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          is_featured?: boolean
+          is_unlimited?: boolean
+          max_devices?: number | null
+          name?: string
+          original_price?: number | null
+          sale_price?: number
+          short_description?: string | null
+          slug?: string
+          tags?: string[] | null
+          total_sales?: number
+          updated_at?: string
+          warranty_days?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "product_categories"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -219,38 +550,65 @@ export type Database = {
         }
         Relationships: []
       }
+      settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value?: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
+      }
       support_tickets: {
         Row: {
+          assigned_to: string | null
           created_at: string
           description: string
           id: string
           issue_type: string | null
           order_id: string | null
+          priority: string
           product: string | null
+          resolved_at: string | null
           status: string
           ticket_code: string
           updated_at: string
           user_id: string
         }
         Insert: {
+          assigned_to?: string | null
           created_at?: string
           description: string
           id?: string
           issue_type?: string | null
           order_id?: string | null
+          priority?: string
           product?: string | null
+          resolved_at?: string | null
           status?: string
           ticket_code: string
           updated_at?: string
           user_id: string
         }
         Update: {
+          assigned_to?: string | null
           created_at?: string
           description?: string
           id?: string
           issue_type?: string | null
           order_id?: string | null
+          priority?: string
           product?: string | null
+          resolved_at?: string | null
           status?: string
           ticket_code?: string
           updated_at?: string
@@ -266,11 +624,48 @@ export type Database = {
           },
         ]
       }
+      system_logs: {
+        Row: {
+          action_type: string
+          admin_id: string | null
+          created_at: string
+          description: string
+          id: string
+          ip_address: string | null
+          meta: Json | null
+          target_id: string | null
+          target_type: string | null
+        }
+        Insert: {
+          action_type: string
+          admin_id?: string | null
+          created_at?: string
+          description: string
+          id?: string
+          ip_address?: string | null
+          meta?: Json | null
+          target_id?: string | null
+          target_type?: string | null
+        }
+        Update: {
+          action_type?: string
+          admin_id?: string | null
+          created_at?: string
+          description?: string
+          id?: string
+          ip_address?: string | null
+          meta?: Json | null
+          target_id?: string | null
+          target_type?: string | null
+        }
+        Relationships: []
+      }
       ticket_messages: {
         Row: {
           content: string
           created_at: string
           id: string
+          is_internal: boolean
           sender: string
           ticket_id: string
         }
@@ -278,6 +673,7 @@ export type Database = {
           content: string
           created_at?: string
           id?: string
+          is_internal?: boolean
           sender: string
           ticket_id: string
         }
@@ -285,6 +681,7 @@ export type Database = {
           content?: string
           created_at?: string
           id?: string
+          is_internal?: boolean
           sender?: string
           ticket_id?: string
         }

@@ -39,6 +39,20 @@ function SuportePage() {
     queryFn: async () => (await supabase.from("support_tickets").select("*").order("created_at", { ascending: false })).data ?? [],
   });
 
+  useEffect(() => {
+    const channel = supabase
+      .channel(`support-tickets-${user.id}`)
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "support_tickets", filter: `user_id=eq.${user.id}` },
+        () => qc.invalidateQueries({ queryKey: ["tickets", user.id] }),
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user.id, qc]);
+
   const create = useMutation({
     mutationFn: async () => {
       if (!issue || !desc) throw new Error("Preencha todos os campos");

@@ -79,6 +79,16 @@ function AdminLayout() {
         qc.invalidateQueries({ queryKey: ["admin-orders"] });
         qc.invalidateQueries({ queryKey: ["admin-dashboard"] });
       })
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "orders" }, (p) => {
+        const oldRow = p.old as { status?: string } | null;
+        const n = p.new as { id: string; order_code: string; status: string };
+        qc.invalidateQueries({ queryKey: ["admin-orders"] });
+        qc.invalidateQueries({ queryKey: ["admin-order", n.id] });
+        qc.invalidateQueries({ queryKey: ["admin-dashboard"] });
+        if (oldRow?.status && oldRow.status !== n.status) {
+          toast.info(`📦 Pedido ${n.order_code} → ${n.status}`);
+        }
+      })
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "support_tickets" }, (p) => {
         const t = p.new as { ticket_code: string };
         toast.error(`🎫 Novo ticket ${t.ticket_code}`, {
@@ -86,6 +96,16 @@ function AdminLayout() {
         });
         qc.invalidateQueries({ queryKey: ["admin-tickets"] });
         qc.invalidateQueries({ queryKey: ["admin-open-tickets-count"] });
+      })
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "support_tickets" }, (p) => {
+        const oldRow = p.old as { status?: string; priority?: string } | null;
+        const n = p.new as { id: string; ticket_code: string; status: string; priority: string };
+        qc.invalidateQueries({ queryKey: ["admin-tickets"] });
+        qc.invalidateQueries({ queryKey: ["admin-ticket", n.id] });
+        qc.invalidateQueries({ queryKey: ["admin-open-tickets-count"] });
+        if (oldRow?.status && oldRow.status !== n.status) {
+          toast.info(`🎫 ${n.ticket_code} → ${n.status}`);
+        }
       })
       .subscribe();
     return () => { supabase.removeChannel(ch); };

@@ -1,0 +1,2 @@
+ALTER TABLE public.support_tickets REPLICA IDENTITY FULL;
+ALTER TABLE public.orders REPLICA IDENTITY FULL;

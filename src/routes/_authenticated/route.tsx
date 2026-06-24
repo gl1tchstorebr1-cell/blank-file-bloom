@@ -102,7 +102,7 @@ function AuthLayout() {
       </div>
 
       {/* Mobile bottom nav */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-sidebar border-t border-border grid grid-cols-5">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-sidebar border-t border-border grid grid-cols-6">
         {NAV.map((item) => {
           const Icon = item.icon;
           const active = pathname === item.to;

@@ -180,7 +180,8 @@ function AddKeysModal({ products, adminId, onClose, onSaved }: { products: { id:
         rows = [{ product_id: productId, key_type: "link", link_url: linkUrl }];
       }
       if (!rows.length) { toast.error("Nada pra adicionar"); setSaving(false); return; }
-      const { error } = await supabase.from("product_keys").insert(rows);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { error } = await supabase.from("product_keys").insert(rows as any);
       if (error) throw error;
       await logAction({ adminId, actionType: "keys_added", description: `Adicionou ${rows.length} keys`, targetType: "product", targetId: productId, meta: { count: rows.length, type: keyType } });
       toast.success(`${rows.length} keys adicionadas`);

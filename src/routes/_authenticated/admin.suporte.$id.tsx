@@ -65,7 +65,8 @@ function TicketDetailPage() {
 
   const updateField = useMutation({
     mutationFn: async (patch: Record<string, unknown>) => {
-      const { error } = await supabase.from("support_tickets").update(patch).eq("id", id);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { error } = await supabase.from("support_tickets").update(patch as any).eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => { toast.success("Atualizado"); qc.invalidateQueries({ queryKey: ["admin-ticket", id] }); qc.invalidateQueries({ queryKey: ["admin-tickets"] }); },

@@ -18,10 +18,29 @@ function PedidosPage() {
   const [q, setQ] = useState("");
   const [status, setStatus] = useState("all");
 
+  const qc = useQueryClient();
+
   const { data: orders = [], isLoading } = useQuery({
     queryKey: ["orders", user.id],
     queryFn: async () => (await supabase.from("orders").select("*").order("created_at", { ascending: false })).data ?? [],
   });
+
+  useEffect(() => {
+    const ch = supabase
+      .channel(`orders-${user.id}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "orders", filter: `user_id=eq.${user.id}` }, (p) => {
+        qc.invalidateQueries({ queryKey: ["orders", user.id] });
+        if (p.eventType === "UPDATE") {
+          const oldRow = p.old as { status?: string } | null;
+          const n = p.new as { order_code: string; status: string };
+          if (oldRow?.status && oldRow.status !== n.status) {
+            toast.info(`Pedido ${n.order_code} atualizado: ${n.status}`);
+          }
+        }
+      })
+      .subscribe();
+    return () => { supabase.removeChannel(ch); };
+  }, [user.id, qc]);
 
   const filtered = orders.filter((o) => {
     if (status !== "all" && o.status !== status) return false;

@@ -10,17 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AjudaRouteImport } from './routes/ajuda'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AjudaIndexRouteImport } from './routes/ajuda.index'
+import { Route as AjudaCategoryRouteImport } from './routes/ajuda.$category'
 import { Route as AuthenticatedSuporteRouteImport } from './routes/_authenticated/suporte'
 import { Route as AuthenticatedPedidosRouteImport } from './routes/_authenticated/pedidos'
 import { Route as AuthenticatedKeysRouteImport } from './routes/_authenticated/keys'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedConfiguracoesRouteImport } from './routes/_authenticated/configuracoes'
+import { Route as AjudaCategoryArticleRouteImport } from './routes/ajuda.$category.$article'
+import { Route as AuthenticatedAdminAjudaRouteImport } from './routes/_authenticated/admin.ajuda'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AjudaRoute = AjudaRouteImport.update({
+  id: '/ajuda',
+  path: '/ajuda',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -31,6 +41,16 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AjudaIndexRoute = AjudaIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AjudaRoute,
+} as any)
+const AjudaCategoryRoute = AjudaCategoryRouteImport.update({
+  id: '/$category',
+  path: '/$category',
+  getParentRoute: () => AjudaRoute,
 } as any)
 const AuthenticatedSuporteRoute = AuthenticatedSuporteRouteImport.update({
   id: '/suporte',
@@ -58,15 +78,30 @@ const AuthenticatedConfiguracoesRoute =
     path: '/configuracoes',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AjudaCategoryArticleRoute = AjudaCategoryArticleRouteImport.update({
+  id: '/$article',
+  path: '/$article',
+  getParentRoute: () => AjudaCategoryRoute,
+} as any)
+const AuthenticatedAdminAjudaRoute = AuthenticatedAdminAjudaRouteImport.update({
+  id: '/admin/ajuda',
+  path: '/admin/ajuda',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ajuda': typeof AjudaRouteWithChildren
   '/auth': typeof AuthRoute
   '/configuracoes': typeof AuthenticatedConfiguracoesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/keys': typeof AuthenticatedKeysRoute
   '/pedidos': typeof AuthenticatedPedidosRoute
   '/suporte': typeof AuthenticatedSuporteRoute
+  '/ajuda/$category': typeof AjudaCategoryRouteWithChildren
+  '/ajuda/': typeof AjudaIndexRoute
+  '/admin/ajuda': typeof AuthenticatedAdminAjudaRoute
+  '/ajuda/$category/$article': typeof AjudaCategoryArticleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -76,28 +111,42 @@ export interface FileRoutesByTo {
   '/keys': typeof AuthenticatedKeysRoute
   '/pedidos': typeof AuthenticatedPedidosRoute
   '/suporte': typeof AuthenticatedSuporteRoute
+  '/ajuda/$category': typeof AjudaCategoryRouteWithChildren
+  '/ajuda': typeof AjudaIndexRoute
+  '/admin/ajuda': typeof AuthenticatedAdminAjudaRoute
+  '/ajuda/$category/$article': typeof AjudaCategoryArticleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/ajuda': typeof AjudaRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/configuracoes': typeof AuthenticatedConfiguracoesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/keys': typeof AuthenticatedKeysRoute
   '/_authenticated/pedidos': typeof AuthenticatedPedidosRoute
   '/_authenticated/suporte': typeof AuthenticatedSuporteRoute
+  '/ajuda/$category': typeof AjudaCategoryRouteWithChildren
+  '/ajuda/': typeof AjudaIndexRoute
+  '/_authenticated/admin/ajuda': typeof AuthenticatedAdminAjudaRoute
+  '/ajuda/$category/$article': typeof AjudaCategoryArticleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ajuda'
     | '/auth'
     | '/configuracoes'
     | '/dashboard'
     | '/keys'
     | '/pedidos'
     | '/suporte'
+    | '/ajuda/$category'
+    | '/ajuda/'
+    | '/admin/ajuda'
+    | '/ajuda/$category/$article'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -107,21 +156,31 @@ export interface FileRouteTypes {
     | '/keys'
     | '/pedidos'
     | '/suporte'
+    | '/ajuda/$category'
+    | '/ajuda'
+    | '/admin/ajuda'
+    | '/ajuda/$category/$article'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/ajuda'
     | '/auth'
     | '/_authenticated/configuracoes'
     | '/_authenticated/dashboard'
     | '/_authenticated/keys'
     | '/_authenticated/pedidos'
     | '/_authenticated/suporte'
+    | '/ajuda/$category'
+    | '/ajuda/'
+    | '/_authenticated/admin/ajuda'
+    | '/ajuda/$category/$article'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AjudaRoute: typeof AjudaRouteWithChildren
   AuthRoute: typeof AuthRoute
 }
 
@@ -132,6 +191,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ajuda': {
+      id: '/ajuda'
+      path: '/ajuda'
+      fullPath: '/ajuda'
+      preLoaderRoute: typeof AjudaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -147,6 +213,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/ajuda/': {
+      id: '/ajuda/'
+      path: '/'
+      fullPath: '/ajuda/'
+      preLoaderRoute: typeof AjudaIndexRouteImport
+      parentRoute: typeof AjudaRoute
+    }
+    '/ajuda/$category': {
+      id: '/ajuda/$category'
+      path: '/$category'
+      fullPath: '/ajuda/$category'
+      preLoaderRoute: typeof AjudaCategoryRouteImport
+      parentRoute: typeof AjudaRoute
     }
     '/_authenticated/suporte': {
       id: '/_authenticated/suporte'
@@ -183,6 +263,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedConfiguracoesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/ajuda/$category/$article': {
+      id: '/ajuda/$category/$article'
+      path: '/$article'
+      fullPath: '/ajuda/$category/$article'
+      preLoaderRoute: typeof AjudaCategoryArticleRouteImport
+      parentRoute: typeof AjudaCategoryRoute
+    }
+    '/_authenticated/admin/ajuda': {
+      id: '/_authenticated/admin/ajuda'
+      path: '/admin/ajuda'
+      fullPath: '/admin/ajuda'
+      preLoaderRoute: typeof AuthenticatedAdminAjudaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -192,6 +286,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedKeysRoute: typeof AuthenticatedKeysRoute
   AuthenticatedPedidosRoute: typeof AuthenticatedPedidosRoute
   AuthenticatedSuporteRoute: typeof AuthenticatedSuporteRoute
+  AuthenticatedAdminAjudaRoute: typeof AuthenticatedAdminAjudaRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -200,14 +295,40 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedKeysRoute: AuthenticatedKeysRoute,
   AuthenticatedPedidosRoute: AuthenticatedPedidosRoute,
   AuthenticatedSuporteRoute: AuthenticatedSuporteRoute,
+  AuthenticatedAdminAjudaRoute: AuthenticatedAdminAjudaRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface AjudaCategoryRouteChildren {
+  AjudaCategoryArticleRoute: typeof AjudaCategoryArticleRoute
+}
+
+const AjudaCategoryRouteChildren: AjudaCategoryRouteChildren = {
+  AjudaCategoryArticleRoute: AjudaCategoryArticleRoute,
+}
+
+const AjudaCategoryRouteWithChildren = AjudaCategoryRoute._addFileChildren(
+  AjudaCategoryRouteChildren,
+)
+
+interface AjudaRouteChildren {
+  AjudaCategoryRoute: typeof AjudaCategoryRouteWithChildren
+  AjudaIndexRoute: typeof AjudaIndexRoute
+}
+
+const AjudaRouteChildren: AjudaRouteChildren = {
+  AjudaCategoryRoute: AjudaCategoryRouteWithChildren,
+  AjudaIndexRoute: AjudaIndexRoute,
+}
+
+const AjudaRouteWithChildren = AjudaRoute._addFileChildren(AjudaRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AjudaRoute: AjudaRouteWithChildren,
   AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport

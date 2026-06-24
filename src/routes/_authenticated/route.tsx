@@ -1,6 +1,6 @@
 import { createFileRoute, Outlet, redirect, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Home, Package, KeyRound, LifeBuoy, Settings, LogOut, Menu, X } from "lucide-react";
+import { Home, Package, KeyRound, LifeBuoy, Settings, LogOut, Menu, X, HelpCircle } from "lucide-react";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -21,6 +21,7 @@ const NAV = [
   { to: "/pedidos", label: "Meus Pedidos", icon: Package },
   { to: "/keys", label: "Minhas Keys", icon: KeyRound },
   { to: "/suporte", label: "Suporte", icon: LifeBuoy },
+  { to: "/ajuda", label: "Central de Ajuda", icon: HelpCircle },
   { to: "/configuracoes", label: "Configurações", icon: Settings },
 ] as const;
 
@@ -101,7 +102,7 @@ function AuthLayout() {
       </div>
 
       {/* Mobile bottom nav */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-sidebar border-t border-border grid grid-cols-5">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-sidebar border-t border-border grid grid-cols-6">
         {NAV.map((item) => {
           const Icon = item.icon;
           const active = pathname === item.to;

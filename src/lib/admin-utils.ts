@@ -57,7 +57,8 @@ export async function logAction(params: {
     description: params.description,
     target_type: params.targetType ?? null,
     target_id: params.targetId ?? null,
-    meta: params.meta ?? null,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    meta: (params.meta ?? null) as any,
   });
 }
 

@@ -31,11 +31,38 @@ function AuthLayout() {
   const [open, setOpen] = useState(false);
   const [fullName, setFullName] = useState<string>("");
 
+  const qc = useQueryClient();
+
   useEffect(() => {
     supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle().then(({ data }) => {
       setFullName(data?.full_name || user.email?.split("@")[0] || "Cliente");
     });
   }, [user]);
+
+  useEffect(() => {
+    const channel = supabase
+      .channel(`global-ticket-msgs-${user.id}`)
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "ticket_messages", filter: "sender=eq.support" },
+        (payload) => {
+          const msg = payload.new as { ticket_id: string; content: string };
+          toast.success("Nova resposta do suporte", {
+            description: msg.content.length > 80 ? `${msg.content.slice(0, 80)}…` : msg.content,
+            action: {
+              label: "Ver",
+              onClick: () => navigate({ to: "/suporte" }),
+            },
+          });
+          qc.invalidateQueries({ queryKey: ["ticket-msgs", msg.ticket_id] });
+          qc.invalidateQueries({ queryKey: ["tickets", user.id] });
+        },
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [user.id, qc, navigate]);
 
   async function logout() {
     await supabase.auth.signOut();

@@ -123,6 +123,20 @@ function TicketThread({ ticketId, initialDesc }: { ticketId: string; initialDesc
     queryFn: async () => (await supabase.from("ticket_messages").select("*").eq("ticket_id", ticketId).order("created_at")).data ?? [],
   });
 
+  useEffect(() => {
+    const channel = supabase
+      .channel(`ticket-msgs-${ticketId}`)
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "ticket_messages", filter: `ticket_id=eq.${ticketId}` },
+        () => qc.invalidateQueries({ queryKey: ["ticket-msgs", ticketId] }),
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [ticketId, qc]);
+
   const send = useMutation({
     mutationFn: async () => {
       if (!msg.trim()) return;

@@ -56,7 +56,7 @@ function ConfigPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl md:text-3xl font-display font-bold">Configurações</h1>
+        <TextType as="h1" className="text-2xl md:text-3xl font-display font-bold" text={["Configurações", "Sua conta", "Preferências"]} typingSpeed={60} pauseDuration={2500} />
         <p className="text-sm text-muted-foreground mt-1">Gerencie sua conta e preferências</p>
       </div>
 

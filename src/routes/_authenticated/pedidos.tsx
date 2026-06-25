@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { StatusBadge, EmptyState } from "./dashboard";
+import TextType from "@/components/text-type";
 
 export const Route = createFileRoute("/_authenticated/pedidos")({
   component: PedidosPage,
@@ -51,7 +52,7 @@ function PedidosPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl md:text-3xl font-display font-bold">Meus Pedidos</h1>
+        <TextType as="h1" className="text-2xl md:text-3xl font-display font-bold" text={["Meus Pedidos", "Suas compras", "Histórico de keys"]} typingSpeed={60} pauseDuration={2500} />
         <p className="text-sm text-muted-foreground mt-1">Histórico completo de compras</p>
       </div>
 

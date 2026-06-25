@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Search, Rocket, CreditCard, Key, Shield, LifeBuoy, FileText, ChevronRight, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import TextType from "@/components/text-type";
 
 export const Route = createFileRoute("/ajuda/")({
   head: () => ({
@@ -72,9 +73,13 @@ function HelpHome() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs mb-5">
             <span className="size-1.5 rounded-full bg-primary animate-pulse" /> Online · resposta em minutos
           </div>
-          <h1 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight">
-            Como podemos <span className="text-primary">ajudar</span>?
-          </h1>
+          <TextType
+            as="h1"
+            className="font-display text-3xl md:text-5xl font-extrabold tracking-tight text-primary"
+            text={["Como podemos ajudar?", "Qual sua dúvida?", "Estamos aqui pra você", "Vamos resolver isso juntos"]}
+            typingSpeed={65}
+            pauseDuration={2500}
+          />
           <p className="mt-3 text-muted-foreground md:text-lg">
             Pesquise nos artigos ou navegue por categoria.
           </p>

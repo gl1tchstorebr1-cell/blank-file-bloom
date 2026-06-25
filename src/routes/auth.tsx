@@ -26,7 +26,8 @@ function AuthPage() {
   const [loginPwd, setLoginPwd] = useState("");
 
   // signup state
-  const [name, setName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [signEmail, setSignEmail] = useState("");
   const [signPwd, setSignPwd] = useState("");
   const [signPwd2, setSignPwd2] = useState("");

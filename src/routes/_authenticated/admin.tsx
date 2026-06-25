@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import {
   LayoutDashboard, ShoppingBag, Users, Package, KeyRound, FolderTree,
   LifeBuoy, Megaphone, Ticket, Shield, Settings as SettingsIcon, FileText,
-  BarChart3, Menu, X, Search, Bell, LogOut, HelpCircle,
+  BarChart3, Menu, X, Search, Bell, LogOut, HelpCircle, TrendingUp, ShieldAlert, Activity,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";

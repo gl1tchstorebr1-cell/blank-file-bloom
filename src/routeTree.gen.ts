@@ -24,6 +24,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AjudaCategoryArticleRouteImport } from './routes/ajuda.$category.$article'
 import { Route as AuthenticatedAdminSuporteRouteImport } from './routes/_authenticated/admin.suporte'
+import { Route as AuthenticatedAdminReposicaoRouteImport } from './routes/_authenticated/admin.reposicao'
 import { Route as AuthenticatedAdminProdutosRouteImport } from './routes/_authenticated/admin.produtos'
 import { Route as AuthenticatedAdminPedidosRouteImport } from './routes/_authenticated/admin.pedidos'
 import { Route as AuthenticatedAdminLogsRouteImport } from './routes/_authenticated/admin.logs'
@@ -117,6 +118,12 @@ const AuthenticatedAdminSuporteRoute =
   AuthenticatedAdminSuporteRouteImport.update({
     id: '/suporte',
     path: '/suporte',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminReposicaoRoute =
+  AuthenticatedAdminReposicaoRouteImport.update({
+    id: '/reposicao',
+    path: '/reposicao',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminProdutosRoute =
@@ -252,6 +259,7 @@ export interface FileRoutesByFullPath {
   '/admin/logs': typeof AuthenticatedAdminLogsRoute
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
+  '/admin/reposicao': typeof AuthenticatedAdminReposicaoRoute
   '/admin/suporte': typeof AuthenticatedAdminSuporteRouteWithChildren
   '/ajuda/$category/$article': typeof AjudaCategoryArticleRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -284,6 +292,7 @@ export interface FileRoutesByTo {
   '/admin/logs': typeof AuthenticatedAdminLogsRoute
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
+  '/admin/reposicao': typeof AuthenticatedAdminReposicaoRoute
   '/admin/suporte': typeof AuthenticatedAdminSuporteRouteWithChildren
   '/ajuda/$category/$article': typeof AjudaCategoryArticleRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -320,6 +329,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/logs': typeof AuthenticatedAdminLogsRoute
   '/_authenticated/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/_authenticated/admin/produtos': typeof AuthenticatedAdminProdutosRoute
+  '/_authenticated/admin/reposicao': typeof AuthenticatedAdminReposicaoRoute
   '/_authenticated/admin/suporte': typeof AuthenticatedAdminSuporteRouteWithChildren
   '/ajuda/$category/$article': typeof AjudaCategoryArticleRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -356,6 +366,7 @@ export interface FileRouteTypes {
     | '/admin/logs'
     | '/admin/pedidos'
     | '/admin/produtos'
+    | '/admin/reposicao'
     | '/admin/suporte'
     | '/ajuda/$category/$article'
     | '/admin/'
@@ -388,6 +399,7 @@ export interface FileRouteTypes {
     | '/admin/logs'
     | '/admin/pedidos'
     | '/admin/produtos'
+    | '/admin/reposicao'
     | '/admin/suporte'
     | '/ajuda/$category/$article'
     | '/admin'
@@ -423,6 +435,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/logs'
     | '/_authenticated/admin/pedidos'
     | '/_authenticated/admin/produtos'
+    | '/_authenticated/admin/reposicao'
     | '/_authenticated/admin/suporte'
     | '/ajuda/$category/$article'
     | '/_authenticated/admin/'
@@ -544,6 +557,13 @@ declare module '@tanstack/react-router' {
       path: '/suporte'
       fullPath: '/admin/suporte'
       preLoaderRoute: typeof AuthenticatedAdminSuporteRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/reposicao': {
+      id: '/_authenticated/admin/reposicao'
+      path: '/reposicao'
+      fullPath: '/admin/reposicao'
+      preLoaderRoute: typeof AuthenticatedAdminReposicaoRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/produtos': {
@@ -719,6 +739,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminLogsRoute: typeof AuthenticatedAdminLogsRoute
   AuthenticatedAdminPedidosRoute: typeof AuthenticatedAdminPedidosRoute
   AuthenticatedAdminProdutosRoute: typeof AuthenticatedAdminProdutosRoute
+  AuthenticatedAdminReposicaoRoute: typeof AuthenticatedAdminReposicaoRoute
   AuthenticatedAdminSuporteRoute: typeof AuthenticatedAdminSuporteRouteWithChildren
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
@@ -740,6 +761,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminLogsRoute: AuthenticatedAdminLogsRoute,
   AuthenticatedAdminPedidosRoute: AuthenticatedAdminPedidosRoute,
   AuthenticatedAdminProdutosRoute: AuthenticatedAdminProdutosRoute,
+  AuthenticatedAdminReposicaoRoute: AuthenticatedAdminReposicaoRoute,
   AuthenticatedAdminSuporteRoute: AuthenticatedAdminSuporteRouteWithChildren,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }

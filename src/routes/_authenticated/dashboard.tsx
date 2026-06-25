@@ -55,9 +55,13 @@ function Dashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl md:text-3xl font-display font-bold">
-          {greeting}, <span className="text-primary">{displayName}</span> 👋
-        </h1>
+        <TextType
+          as="h1"
+          className="text-2xl md:text-3xl font-display font-bold text-primary"
+          text={[`${greeting}, ${displayName} 👋`]}
+          loop={false}
+          typingSpeed={55}
+        />
         <p className="text-sm text-muted-foreground mt-1">{welcome}</p>
       </div>
 

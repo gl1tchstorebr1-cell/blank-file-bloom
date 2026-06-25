@@ -60,7 +60,7 @@ function CategoryPage() {
           <Icon className="size-6" />
         </div>
         <div>
-          <h1 className="font-display text-2xl md:text-3xl font-extrabold">{data.cat.name}</h1>
+          <TextType as="h1" className="font-display text-2xl md:text-3xl font-extrabold" text={[data.cat.name]} loop={false} typingSpeed={55} />
           {data.cat.description && <p className="text-muted-foreground mt-1">{data.cat.description}</p>}
         </div>
       </div>

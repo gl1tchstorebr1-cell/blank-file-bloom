@@ -66,7 +66,7 @@ function ArticlePage() {
         <Link to="/ajuda/$category" params={{ category: cat.slug }} className="hover:text-foreground">{cat.name}</Link>
       </nav>
 
-      <h1 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight">{art.title}</h1>
+      <TextType as="h1" className="font-display text-3xl md:text-4xl font-extrabold tracking-tight" text={[art.title]} loop={false} typingSpeed={50} />
       {art.excerpt && <p className="mt-3 text-lg text-muted-foreground">{art.excerpt}</p>}
 
       <div className="mt-5 flex items-center gap-4 text-xs text-muted-foreground border-b border-border pb-6">

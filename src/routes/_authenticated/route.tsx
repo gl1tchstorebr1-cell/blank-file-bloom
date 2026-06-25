@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "@/components/brand-logo";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -93,7 +94,7 @@ function AuthLayout() {
       <div className="flex-1 md:ml-60 pb-20 md:pb-0">
         <header className="md:hidden sticky top-0 z-20 flex items-center justify-between p-4 border-b border-border bg-background/80 backdrop-blur">
           <Button variant="ghost" size="icon" onClick={() => setOpen(true)}><Menu className="size-5" /></Button>
-          <span className="font-display font-bold text-lg">GL<span className="text-primary">1</span>TCH</span>
+          <BrandLogo size={32} />
           <div className="w-9" />
         </header>
         <main className="p-4 md:p-8 max-w-7xl mx-auto">
@@ -135,9 +136,7 @@ function SidebarContent({
   return (
     <>
       <div className="p-6 border-b border-sidebar-border">
-        <h1 className="font-display text-2xl font-extrabold">
-          GL<span className="text-primary">1</span>TCH
-        </h1>
+        <BrandLogo size={44} />
       </div>
       <div className="p-4 border-b border-sidebar-border">
         <div className="flex items-center gap-3">

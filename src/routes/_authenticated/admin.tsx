@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { BrandLogo } from "@/components/brand-logo";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   beforeLoad: async ({ context }) => {
@@ -173,8 +174,8 @@ function SidebarBody({
   return (
     <>
       <div className="p-5 border-b border-sidebar-border">
-        <Link to="/admin/dashboard" onClick={onNavigate} className="font-display text-xl font-extrabold tracking-tight">
-          GL<span className="text-primary">1</span>TCH <span className="text-primary text-sm align-top">ADMIN</span>
+        <Link to="/admin/dashboard" onClick={onNavigate} className="inline-flex items-center">
+          <BrandLogo size={36} showAdmin />
         </Link>
       </div>
       <nav className="flex-1 overflow-y-auto p-3 space-y-5">

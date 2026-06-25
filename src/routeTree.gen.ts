@@ -33,6 +33,7 @@ import { Route as AuthenticatedAdminLogsRouteImport } from './routes/_authentica
 import { Route as AuthenticatedAdminKeysRouteImport } from './routes/_authenticated/admin.keys'
 import { Route as AuthenticatedAdminFeriasRouteImport } from './routes/_authenticated/admin.ferias'
 import { Route as AuthenticatedAdminExportarRouteImport } from './routes/_authenticated/admin.exportar'
+import { Route as AuthenticatedAdminEngajamentoRouteImport } from './routes/_authenticated/admin.engajamento'
 import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin.dashboard'
 import { Route as AuthenticatedAdminCuponsRouteImport } from './routes/_authenticated/admin.cupons'
 import { Route as AuthenticatedAdminContasRouteImport } from './routes/_authenticated/admin.contas'
@@ -176,6 +177,12 @@ const AuthenticatedAdminExportarRoute =
     path: '/exportar',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminEngajamentoRoute =
+  AuthenticatedAdminEngajamentoRouteImport.update({
+    id: '/engajamento',
+    path: '/engajamento',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminDashboardRoute =
   AuthenticatedAdminDashboardRouteImport.update({
     id: '/dashboard',
@@ -290,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/admin/contas': typeof AuthenticatedAdminContasRoute
   '/admin/cupons': typeof AuthenticatedAdminCuponsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/admin/engajamento': typeof AuthenticatedAdminEngajamentoRoute
   '/admin/exportar': typeof AuthenticatedAdminExportarRoute
   '/admin/ferias': typeof AuthenticatedAdminFeriasRoute
   '/admin/keys': typeof AuthenticatedAdminKeysRoute
@@ -328,6 +336,7 @@ export interface FileRoutesByTo {
   '/admin/contas': typeof AuthenticatedAdminContasRoute
   '/admin/cupons': typeof AuthenticatedAdminCuponsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/admin/engajamento': typeof AuthenticatedAdminEngajamentoRoute
   '/admin/exportar': typeof AuthenticatedAdminExportarRoute
   '/admin/ferias': typeof AuthenticatedAdminFeriasRoute
   '/admin/keys': typeof AuthenticatedAdminKeysRoute
@@ -370,6 +379,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/contas': typeof AuthenticatedAdminContasRoute
   '/_authenticated/admin/cupons': typeof AuthenticatedAdminCuponsRoute
   '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/_authenticated/admin/engajamento': typeof AuthenticatedAdminEngajamentoRoute
   '/_authenticated/admin/exportar': typeof AuthenticatedAdminExportarRoute
   '/_authenticated/admin/ferias': typeof AuthenticatedAdminFeriasRoute
   '/_authenticated/admin/keys': typeof AuthenticatedAdminKeysRoute
@@ -412,6 +422,7 @@ export interface FileRouteTypes {
     | '/admin/contas'
     | '/admin/cupons'
     | '/admin/dashboard'
+    | '/admin/engajamento'
     | '/admin/exportar'
     | '/admin/ferias'
     | '/admin/keys'
@@ -450,6 +461,7 @@ export interface FileRouteTypes {
     | '/admin/contas'
     | '/admin/cupons'
     | '/admin/dashboard'
+    | '/admin/engajamento'
     | '/admin/exportar'
     | '/admin/ferias'
     | '/admin/keys'
@@ -491,6 +503,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/contas'
     | '/_authenticated/admin/cupons'
     | '/_authenticated/admin/dashboard'
+    | '/_authenticated/admin/engajamento'
     | '/_authenticated/admin/exportar'
     | '/_authenticated/admin/ferias'
     | '/_authenticated/admin/keys'
@@ -687,6 +700,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminExportarRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/engajamento': {
+      id: '/_authenticated/admin/engajamento'
+      path: '/engajamento'
+      fullPath: '/admin/engajamento'
+      preLoaderRoute: typeof AuthenticatedAdminEngajamentoRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/dashboard': {
       id: '/_authenticated/admin/dashboard'
       path: '/dashboard'
@@ -835,6 +855,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminContasRoute: typeof AuthenticatedAdminContasRoute
   AuthenticatedAdminCuponsRoute: typeof AuthenticatedAdminCuponsRoute
   AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
+  AuthenticatedAdminEngajamentoRoute: typeof AuthenticatedAdminEngajamentoRoute
   AuthenticatedAdminExportarRoute: typeof AuthenticatedAdminExportarRoute
   AuthenticatedAdminFeriasRoute: typeof AuthenticatedAdminFeriasRoute
   AuthenticatedAdminKeysRoute: typeof AuthenticatedAdminKeysRoute
@@ -860,6 +881,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminContasRoute: AuthenticatedAdminContasRoute,
   AuthenticatedAdminCuponsRoute: AuthenticatedAdminCuponsRoute,
   AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
+  AuthenticatedAdminEngajamentoRoute: AuthenticatedAdminEngajamentoRoute,
   AuthenticatedAdminExportarRoute: AuthenticatedAdminExportarRoute,
   AuthenticatedAdminFeriasRoute: AuthenticatedAdminFeriasRoute,
   AuthenticatedAdminKeysRoute: AuthenticatedAdminKeysRoute,

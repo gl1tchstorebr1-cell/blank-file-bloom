@@ -27,7 +27,7 @@ function KeysPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl md:text-3xl font-display font-bold">Minhas Keys</h1>
+        <TextType as="h1" className="text-2xl md:text-3xl font-display font-bold" text={["Minhas Keys", "Suas licenças", "Cofre digital"]} typingSpeed={60} pauseDuration={2500} />
         <p className="text-sm text-muted-foreground mt-1">Suas credenciais e acessos digitais</p>
       </div>
 

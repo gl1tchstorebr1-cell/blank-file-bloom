@@ -154,9 +154,7 @@ function AuthPage() {
                   <Checkbox checked={agree} onCheckedChange={(v) => setAgree(!!v)} />
                   Li e aceito os Termos de Uso
                 </label>
-                <Button type="submit" disabled={loading} className="w-full btn-glow">
-                  {loading ? <Loader2 className="size-4 animate-spin" /> : "Criar conta"}
-                </Button>
+                <SovereignButton type="submit" loading={loading} label="Criar conta" />
               </form>
             </TabsContent>
           </Tabs>

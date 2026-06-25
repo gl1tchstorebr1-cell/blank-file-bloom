@@ -74,7 +74,7 @@ function ArticlePage() {
         <span className="inline-flex items-center gap-1.5"><Eye className="size-3.5" /> {art.views} visualizações</span>
       </div>
 
-      <div className="prose-help mt-8 leading-relaxed text-foreground/90 whitespace-pre-wrap">
+      <div className="mt-8 text-foreground/90 leading-relaxed">
         {renderMarkdown(art.content)}
       </div>
 
@@ -97,18 +97,112 @@ function ArticlePage() {
   );
 }
 
-// Very small markdown-ish renderer: bold **text** + paragraphs
+// Inline formatting: **bold**, `code`
+function renderInline(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return parts.map((seg, j) => {
+    if (seg.startsWith("**") && seg.endsWith("**"))
+      return <strong key={j} className="text-foreground font-semibold">{seg.slice(2, -2)}</strong>;
+    if (seg.startsWith("`") && seg.endsWith("`"))
+      return <code key={j} className="px-1.5 py-0.5 rounded bg-surface-2 border border-border font-mono text-[0.85em] text-primary">{seg.slice(1, -1)}</code>;
+    return <span key={j}>{seg}</span>;
+  });
+}
+
+// Markdown-ish renderer: # ## ###, - lists, 1. lists, > quotes, ---, **bold**, `code`
 function renderMarkdown(content: string) {
-  const parts = content.split(/\n\n+/);
-  return parts.map((p, i) => (
-    <p key={i} className="mb-4">
-      {p.split(/(\*\*[^*]+\*\*)/g).map((seg, j) =>
-        seg.startsWith("**") && seg.endsWith("**") ? (
-          <strong key={j} className="text-foreground font-semibold">{seg.slice(2, -2)}</strong>
-        ) : (
-          <span key={j}>{seg}</span>
-        ),
-      )}
-    </p>
-  ));
+  const lines = content.replace(/\r\n/g, "\n").split("\n");
+  const out: React.ReactNode[] = [];
+  let i = 0;
+  let key = 0;
+  const k = () => `b-${key++}`;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (!trimmed) { i++; continue; }
+
+    if (trimmed === "---") {
+      out.push(<hr key={k()} className="my-8 border-border" />);
+      i++; continue;
+    }
+
+    if (trimmed.startsWith("### ")) {
+      out.push(<h3 key={k()} className="font-display text-lg md:text-xl font-bold mt-8 mb-3 text-foreground">{renderInline(trimmed.slice(4))}</h3>);
+      i++; continue;
+    }
+    if (trimmed.startsWith("## ")) {
+      out.push(<h2 key={k()} className="font-display text-xl md:text-2xl font-extrabold mt-10 mb-4 text-foreground border-b border-border pb-2">{renderInline(trimmed.slice(3))}</h2>);
+      i++; continue;
+    }
+    if (trimmed.startsWith("# ")) {
+      out.push(<h2 key={k()} className="font-display text-2xl md:text-3xl font-extrabold mt-10 mb-4 text-primary">{renderInline(trimmed.slice(2))}</h2>);
+      i++; continue;
+    }
+
+    if (trimmed.startsWith("> ")) {
+      const buf: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith("> ")) {
+        buf.push(lines[i].trim().slice(2));
+        i++;
+      }
+      out.push(
+        <blockquote key={k()} className="my-5 border-l-4 border-primary/60 bg-primary/5 rounded-r-lg px-4 py-3 text-foreground/90">
+          {buf.map((b, j) => <p key={j} className={j > 0 ? "mt-2" : ""}>{renderInline(b)}</p>)}
+        </blockquote>,
+      );
+      continue;
+    }
+
+    // Unordered list
+    if (/^[-*]\s+/.test(trimmed)) {
+      const items: string[] = [];
+      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^[-*]\s+/, ""));
+        i++;
+      }
+      out.push(
+        <ul key={k()} className="my-4 space-y-2 pl-1">
+          {items.map((it, j) => (
+            <li key={j} className="flex gap-3">
+              <span className="mt-2 size-1.5 rounded-full bg-primary shrink-0" />
+              <span className="flex-1">{renderInline(it)}</span>
+            </li>
+          ))}
+        </ul>,
+      );
+      continue;
+    }
+
+    // Ordered list
+    if (/^\d+\.\s+/.test(trimmed)) {
+      const items: string[] = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^\d+\.\s+/, ""));
+        i++;
+      }
+      out.push(
+        <ol key={k()} className="my-4 space-y-2 list-decimal pl-6 marker:text-primary marker:font-bold">
+          {items.map((it, j) => <li key={j} className="pl-1">{renderInline(it)}</li>)}
+        </ol>,
+      );
+      continue;
+    }
+
+    // Paragraph (join consecutive non-empty, non-special lines)
+    const buf: string[] = [line];
+    i++;
+    while (
+      i < lines.length &&
+      lines[i].trim() &&
+      !/^(#{1,3}\s|[-*]\s|\d+\.\s|>\s|---)/.test(lines[i].trim())
+    ) {
+      buf.push(lines[i]);
+      i++;
+    }
+    out.push(<p key={k()} className="mb-4 leading-7">{renderInline(buf.join(" "))}</p>);
+  }
+
+  return out;
 }

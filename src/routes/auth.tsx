@@ -43,12 +43,26 @@ function AuthPage() {
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    const { error } = await supabase.auth.signInWithPassword({ email: loginEmail, password: loginPwd });
+    const { data, error } = await supabase.auth.signInWithPassword({ email: loginEmail, password: loginPwd });
+    if (error) {
+      setLoading(false);
+      return toast.error(error.message);
+    }
+    let isAdmin = false;
+    if (data.user) {
+      const { data: roleRow } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", data.user.id)
+        .eq("role", "admin")
+        .maybeSingle();
+      isAdmin = !!roleRow;
+    }
     setLoading(false);
-    if (error) return toast.error(error.message);
     toast.success("Bem-vindo de volta!");
-    navigate({ to: "/dashboard" });
+    navigate({ to: isAdmin ? "/admin/dashboard" : "/dashboard" });
   }
+
 
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault();

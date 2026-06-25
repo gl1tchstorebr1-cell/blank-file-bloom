@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronRight, FileText, ArrowLeft, Rocket, CreditCard, Key, Shield, LifeBuoy } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import TextType from "@/components/text-type";
 
 export const Route = createFileRoute("/ajuda/$category")({
   ssr: false,

@@ -6,6 +6,7 @@ import {
   LayoutDashboard, ShoppingBag, Users, Package, KeyRound, FolderTree,
   LifeBuoy, Megaphone, Ticket, Shield, Settings as SettingsIcon, FileText,
   BarChart3, Menu, X, Search, Bell, LogOut, HelpCircle, TrendingUp, ShieldAlert, Activity,
+  Pause, RefreshCw, Download,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -35,6 +36,8 @@ const NAV_GROUPS = [
     { to: "/admin/keys", label: "Estoque de Keys", icon: KeyRound },
     { to: "/admin/categorias", label: "Categorias", icon: FolderTree },
     { to: "/admin/reposicao", label: "Reposição", icon: TrendingUp },
+    { to: "/admin/ferias", label: "Modo Férias", icon: Pause },
+    { to: "/admin/trocas", label: "Trocas de keys", icon: RefreshCw },
     { to: "/admin/contas", label: "Saúde das contas", icon: Activity },
   ]},
   { title: "Operações", items: [
@@ -48,6 +51,7 @@ const NAV_GROUPS = [
     { to: "/admin/administradores", label: "Administradores", icon: Shield },
     { to: "/admin/configuracoes", label: "Configurações", icon: SettingsIcon },
     { to: "/admin/logs", label: "Logs do Sistema", icon: FileText },
+    { to: "/admin/exportar", label: "Exportar / Relatório", icon: Download },
   ]},
 ] as const;
 

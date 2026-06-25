@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { timeGreeting, randomWelcome, firstName } from "@/lib/greeting";
+import TextType from "@/components/text-type";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: Dashboard,

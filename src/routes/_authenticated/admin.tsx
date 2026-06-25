@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import {
   LayoutDashboard, ShoppingBag, Users, Package, KeyRound, FolderTree,
   LifeBuoy, Megaphone, Ticket, Shield, Settings as SettingsIcon, FileText,
-  BarChart3, Menu, X, Search, Bell, LogOut, HelpCircle,
+  BarChart3, Menu, X, Search, Bell, LogOut, HelpCircle, TrendingUp, ShieldAlert, Activity,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -34,12 +34,15 @@ const NAV_GROUPS = [
     { to: "/admin/produtos", label: "Produtos", icon: Package },
     { to: "/admin/keys", label: "Estoque de Keys", icon: KeyRound },
     { to: "/admin/categorias", label: "Categorias", icon: FolderTree },
+    { to: "/admin/reposicao", label: "Reposição", icon: TrendingUp },
+    { to: "/admin/contas", label: "Saúde das contas", icon: Activity },
   ]},
   { title: "Operações", items: [
     { to: "/admin/suporte", label: "Suporte", icon: LifeBuoy },
     { to: "/admin/anuncios", label: "Anúncios", icon: Megaphone },
     { to: "/admin/cupons", label: "Cupons", icon: Ticket },
     { to: "/admin/ajuda", label: "Central de Ajuda", icon: HelpCircle },
+    { to: "/admin/blacklist", label: "Blacklist", icon: ShieldAlert },
   ]},
   { title: "Sistema", items: [
     { to: "/admin/administradores", label: "Administradores", icon: Shield },

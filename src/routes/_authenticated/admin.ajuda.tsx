@@ -194,7 +194,10 @@ VALUES ('${user.id}', 'admin');`}
                 <p className="font-medium truncate">{c.name} <span className="text-xs text-muted-foreground font-mono">/{c.slug}</span></p>
                 {c.description && <p className="text-xs text-muted-foreground truncate">{c.description}</p>}
               </div>
-              {!c.is_published && <span className="text-[10px] px-2 py-0.5 rounded bg-warning/15 text-warning">oculto</span>}
+              <Button size="icon" variant="ghost" title={c.is_published ? "Despublicar" : "Publicar"}
+                onClick={() => toggleCatPub.mutate({ id: c.id, is_published: !c.is_published })}>
+                {c.is_published ? <Eye className="size-4 text-success" /> : <EyeOff className="size-4 text-warning" />}
+              </Button>
               <Button size="icon" variant="ghost" onClick={() => setEditingCat(c)}><Edit2 className="size-4" /></Button>
               <Button size="icon" variant="ghost" onClick={() => { if (confirm("Excluir categoria e todos os artigos dela?")) delCat.mutate(c.id); }}>
                 <Trash2 className="size-4 text-destructive" />
@@ -207,14 +210,33 @@ VALUES ('${user.id}', 'admin');`}
 
       {/* Articles */}
       <section>
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
           <h2 className="font-display text-lg font-bold flex items-center gap-2"><FileText className="size-4 text-primary" /> Artigos</h2>
           <Button size="sm" disabled={!categories?.length} onClick={() => setEditingArt({ category_id: categories?.[0]?.id, is_published: true, sort_order: 1, content: "" })}>
             <Plus className="size-4" /> Novo artigo
           </Button>
         </div>
+        <div className="flex gap-2 mb-3 flex-wrap">
+          <div className="relative flex-1 min-w-[200px]">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Buscar por título, slug ou resumo…"
+              className="w-full pl-9 pr-3 h-10 bg-surface border border-border rounded-lg text-sm focus:outline-none focus:border-primary"
+            />
+          </div>
+          <select
+            value={filterCat}
+            onChange={(e) => setFilterCat(e.target.value)}
+            className="h-10 px-3 bg-surface border border-border rounded-lg text-sm focus:outline-none focus:border-primary"
+          >
+            <option value="all">Todas as categorias</option>
+            {(categories ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+        </div>
         <div className="rounded-xl bg-surface border border-border overflow-hidden">
-          {(articles ?? []).map((a) => {
+          {filteredArticles.map((a) => {
             const cat = categories?.find((c) => c.id === a.category_id);
             return (
               <div key={a.id} className="flex items-center gap-3 px-4 py-3 border-b border-border last:border-0">
@@ -222,7 +244,19 @@ VALUES ('${user.id}', 'admin');`}
                   <p className="font-medium truncate">{a.title}</p>
                   <p className="text-xs text-muted-foreground truncate">{cat?.name ?? "?"} · /{a.slug}</p>
                 </div>
-                {!a.is_published && <span className="text-[10px] px-2 py-0.5 rounded bg-warning/15 text-warning">oculto</span>}
+                <a
+                  href={`/ajuda/${cat?.slug}/${a.slug}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  title="Pré-visualizar"
+                  className="inline-flex items-center justify-center size-9 rounded-md hover:bg-muted text-muted-foreground hover:text-foreground"
+                >
+                  <ExternalLink className="size-4" />
+                </a>
+                <Button size="icon" variant="ghost" title={a.is_published ? "Despublicar" : "Publicar"}
+                  onClick={() => togglePub.mutate({ id: a.id, is_published: !a.is_published })}>
+                  {a.is_published ? <Eye className="size-4 text-success" /> : <EyeOff className="size-4 text-warning" />}
+                </Button>
                 <Button size="icon" variant="ghost" onClick={() => setEditingArt(a)}><Edit2 className="size-4" /></Button>
                 <Button size="icon" variant="ghost" onClick={() => { if (confirm("Excluir artigo?")) delArt.mutate(a.id); }}>
                   <Trash2 className="size-4 text-destructive" />
@@ -230,7 +264,7 @@ VALUES ('${user.id}', 'admin');`}
               </div>
             );
           })}
-          {(articles ?? []).length === 0 && <p className="p-6 text-sm text-muted-foreground text-center">Sem artigos.</p>}
+          {filteredArticles.length === 0 && <p className="p-6 text-sm text-muted-foreground text-center">Nenhum artigo encontrado.</p>}
         </div>
       </section>
 

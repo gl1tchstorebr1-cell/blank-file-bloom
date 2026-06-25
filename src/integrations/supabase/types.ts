@@ -280,6 +280,68 @@ export type Database = {
         }
         Relationships: []
       }
+      key_replacements: {
+        Row: {
+          created_at: string
+          id: string
+          new_key_id: string | null
+          order_id: string | null
+          original_key_id: string | null
+          product_id: string | null
+          reason: string | null
+          replaced_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          new_key_id?: string | null
+          order_id?: string | null
+          original_key_id?: string | null
+          product_id?: string | null
+          reason?: string | null
+          replaced_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          new_key_id?: string | null
+          order_id?: string | null
+          original_key_id?: string | null
+          product_id?: string | null
+          reason?: string | null
+          replaced_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "key_replacements_new_key_id_fkey"
+            columns: ["new_key_id"]
+            isOneToOne: false
+            referencedRelation: "product_keys"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "key_replacements_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "key_replacements_original_key_id_fkey"
+            columns: ["original_key_id"]
+            isOneToOne: false
+            referencedRelation: "product_keys"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "key_replacements_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       keys: {
         Row: {
           created_at: string
@@ -546,10 +608,12 @@ export type Database = {
           image_url: string | null
           is_active: boolean
           is_featured: boolean
+          is_paused: boolean
           is_unlimited: boolean
           max_devices: number | null
           name: string
           original_price: number | null
+          pause_reason: string | null
           sale_price: number
           short_description: string | null
           slug: string
@@ -567,10 +631,12 @@ export type Database = {
           image_url?: string | null
           is_active?: boolean
           is_featured?: boolean
+          is_paused?: boolean
           is_unlimited?: boolean
           max_devices?: number | null
           name: string
           original_price?: number | null
+          pause_reason?: string | null
           sale_price?: number
           short_description?: string | null
           slug: string
@@ -588,10 +654,12 @@ export type Database = {
           image_url?: string | null
           is_active?: boolean
           is_featured?: boolean
+          is_paused?: boolean
           is_unlimited?: boolean
           max_devices?: number | null
           name?: string
           original_price?: number | null
+          pause_reason?: string | null
           sale_price?: number
           short_description?: string | null
           slug?: string
@@ -614,6 +682,7 @@ export type Database = {
         Row: {
           avatar_url: string | null
           created_at: string
+          customer_tag: string | null
           full_name: string | null
           id: string
           updated_at: string
@@ -621,6 +690,7 @@ export type Database = {
         Insert: {
           avatar_url?: string | null
           created_at?: string
+          customer_tag?: string | null
           full_name?: string | null
           id: string
           updated_at?: string
@@ -628,11 +698,44 @@ export type Database = {
         Update: {
           avatar_url?: string | null
           created_at?: string
+          customer_tag?: string | null
           full_name?: string | null
           id?: string
           updated_at?: string
         }
         Relationships: []
+      }
+      restock_notifications: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          notified_at: string | null
+          product_id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          notified_at?: string | null
+          product_id: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          notified_at?: string | null
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "restock_notifications_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       settings: {
         Row: {

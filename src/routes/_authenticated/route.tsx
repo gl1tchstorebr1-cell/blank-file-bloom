@@ -136,9 +136,7 @@ function SidebarContent({
   return (
     <>
       <div className="p-6 border-b border-sidebar-border">
-        <h1 className="font-display text-2xl font-extrabold">
-          GL<span className="text-primary">1</span>TCH
-        </h1>
+        <BrandLogo size={44} />
       </div>
       <div className="p-4 border-b border-sidebar-border">
         <div className="flex items-center gap-3">

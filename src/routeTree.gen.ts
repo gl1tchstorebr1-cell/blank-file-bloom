@@ -15,6 +15,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AjudaIndexRouteImport } from './routes/ajuda.index'
 import { Route as AjudaCategoryRouteImport } from './routes/ajuda.$category'
+import { Route as AuthenticatedTimelineRouteImport } from './routes/_authenticated/timeline'
 import { Route as AuthenticatedSuporteRouteImport } from './routes/_authenticated/suporte'
 import { Route as AuthenticatedPedidosRouteImport } from './routes/_authenticated/pedidos'
 import { Route as AuthenticatedKeysRouteImport } from './routes/_authenticated/keys'
@@ -76,6 +77,11 @@ const AjudaCategoryRoute = AjudaCategoryRouteImport.update({
   id: '/$category',
   path: '/$category',
   getParentRoute: () => AjudaRoute,
+} as any)
+const AuthenticatedTimelineRoute = AuthenticatedTimelineRouteImport.update({
+  id: '/timeline',
+  path: '/timeline',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedSuporteRoute = AuthenticatedSuporteRouteImport.update({
   id: '/suporte',
@@ -270,6 +276,7 @@ export interface FileRoutesByFullPath {
   '/keys': typeof AuthenticatedKeysRoute
   '/pedidos': typeof AuthenticatedPedidosRoute
   '/suporte': typeof AuthenticatedSuporteRoute
+  '/timeline': typeof AuthenticatedTimelineRoute
   '/ajuda/$category': typeof AjudaCategoryRouteWithChildren
   '/ajuda/': typeof AjudaIndexRoute
   '/admin/administradores': typeof AuthenticatedAdminAdministradoresRoute
@@ -307,6 +314,7 @@ export interface FileRoutesByTo {
   '/keys': typeof AuthenticatedKeysRoute
   '/pedidos': typeof AuthenticatedPedidosRoute
   '/suporte': typeof AuthenticatedSuporteRoute
+  '/timeline': typeof AuthenticatedTimelineRoute
   '/ajuda/$category': typeof AjudaCategoryRouteWithChildren
   '/ajuda': typeof AjudaIndexRoute
   '/admin/administradores': typeof AuthenticatedAdminAdministradoresRoute
@@ -348,6 +356,7 @@ export interface FileRoutesById {
   '/_authenticated/keys': typeof AuthenticatedKeysRoute
   '/_authenticated/pedidos': typeof AuthenticatedPedidosRoute
   '/_authenticated/suporte': typeof AuthenticatedSuporteRoute
+  '/_authenticated/timeline': typeof AuthenticatedTimelineRoute
   '/ajuda/$category': typeof AjudaCategoryRouteWithChildren
   '/ajuda/': typeof AjudaIndexRoute
   '/_authenticated/admin/administradores': typeof AuthenticatedAdminAdministradoresRoute
@@ -389,6 +398,7 @@ export interface FileRouteTypes {
     | '/keys'
     | '/pedidos'
     | '/suporte'
+    | '/timeline'
     | '/ajuda/$category'
     | '/ajuda/'
     | '/admin/administradores'
@@ -426,6 +436,7 @@ export interface FileRouteTypes {
     | '/keys'
     | '/pedidos'
     | '/suporte'
+    | '/timeline'
     | '/ajuda/$category'
     | '/ajuda'
     | '/admin/administradores'
@@ -466,6 +477,7 @@ export interface FileRouteTypes {
     | '/_authenticated/keys'
     | '/_authenticated/pedidos'
     | '/_authenticated/suporte'
+    | '/_authenticated/timeline'
     | '/ajuda/$category'
     | '/ajuda/'
     | '/_authenticated/admin/administradores'
@@ -548,6 +560,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/ajuda/$category'
       preLoaderRoute: typeof AjudaCategoryRouteImport
       parentRoute: typeof AjudaRoute
+    }
+    '/_authenticated/timeline': {
+      id: '/_authenticated/timeline'
+      path: '/timeline'
+      fullPath: '/timeline'
+      preLoaderRoute: typeof AuthenticatedTimelineRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/suporte': {
       id: '/_authenticated/suporte'
@@ -863,6 +882,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedKeysRoute: typeof AuthenticatedKeysRoute
   AuthenticatedPedidosRoute: typeof AuthenticatedPedidosRoute
   AuthenticatedSuporteRoute: typeof AuthenticatedSuporteRoute
+  AuthenticatedTimelineRoute: typeof AuthenticatedTimelineRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -872,6 +892,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedKeysRoute: AuthenticatedKeysRoute,
   AuthenticatedPedidosRoute: AuthenticatedPedidosRoute,
   AuthenticatedSuporteRoute: AuthenticatedSuporteRoute,
+  AuthenticatedTimelineRoute: AuthenticatedTimelineRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

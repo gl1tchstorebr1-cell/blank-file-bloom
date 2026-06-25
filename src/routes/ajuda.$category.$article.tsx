@@ -112,7 +112,7 @@ function renderInline(text: string) {
 // Markdown-ish renderer: # ## ###, - lists, 1. lists, > quotes, ---, **bold**, `code`
 function renderMarkdown(content: string) {
   const lines = content.replace(/\r\n/g, "\n").split("\n");
-  const out: React.ReactNode[] = [];
+  const out: ReactNode[] = [];
   let i = 0;
   let key = 0;
   const k = () => `b-${key++}`;

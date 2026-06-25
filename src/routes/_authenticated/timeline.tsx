@@ -28,7 +28,7 @@ function TimelinePage() {
       const [orders, keys, tickets, coupons] = await Promise.all([
         supabase.from("orders").select("id, order_code, product_name, status, created_at, amount_paid"),
         supabase.from("keys").select("id, product_name, created_at, key_type"),
-        supabase.from("support_tickets").select("id, ticket_code, subject, status, created_at"),
+        supabase.from("support_tickets").select("id, ticket_code, issue_type, status, created_at"),
         supabase.from("user_coupons").select("id, code, discount_percent, created_at, used_at, reason"),
       ]);
 
@@ -47,7 +47,7 @@ function TimelinePage() {
       }));
       (tickets.data ?? []).forEach((t) => e.push({
         id: `t-${t.id}`, type: "ticket", date: t.created_at,
-        title: `Ticket #${t.ticket_code} — ${t.subject}`,
+        title: `Ticket #${t.ticket_code} — ${t.issue_type}`,
         description: `Status: ${t.status}`,
         icon: LifeBuoy, tone: "warning",
       }));

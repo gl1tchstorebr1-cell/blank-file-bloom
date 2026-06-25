@@ -121,9 +121,7 @@ function AuthPage() {
                     {showPwd ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                   </button>
                 </Field>
-                <Button type="submit" disabled={loading} className="w-full btn-glow">
-                  {loading ? <Loader2 className="size-4 animate-spin" /> : "Entrar"}
-                </Button>
+                <SovereignButton type="submit" loading={loading} label="Entrar" />
               </form>
 
               <Divider />

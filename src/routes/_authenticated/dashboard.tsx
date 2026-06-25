@@ -15,6 +15,18 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 function Dashboard() {
   const { user } = Route.useRouteContext();
 
+  const { data: profile } = useQuery({
+    queryKey: ["profile", user.id],
+    queryFn: async () => {
+      const { data } = await supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle();
+      return data;
+    },
+  });
+
+  const displayName = firstName(profile?.full_name || user.email?.split("@")[0] || "Cliente");
+  const greeting = timeGreeting();
+  const welcome = useMemo(() => randomWelcome(displayName), [displayName]);
+
   const { data, isLoading } = useQuery({
     queryKey: ["dashboard", user.id],
     queryFn: async () => {

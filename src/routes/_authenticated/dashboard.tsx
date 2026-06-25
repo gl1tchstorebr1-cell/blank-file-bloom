@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
 import { Package, KeyRound, Wallet, LifeBuoy, Copy, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { timeGreeting, randomWelcome, firstName } from "@/lib/greeting";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: Dashboard,
@@ -12,6 +14,18 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function Dashboard() {
   const { user } = Route.useRouteContext();
+
+  const { data: profile } = useQuery({
+    queryKey: ["profile", user.id],
+    queryFn: async () => {
+      const { data } = await supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle();
+      return data;
+    },
+  });
+
+  const displayName = firstName(profile?.full_name || user.email?.split("@")[0] || "Cliente");
+  const greeting = timeGreeting();
+  const welcome = useMemo(() => randomWelcome(displayName), [displayName]);
 
   const { data, isLoading } = useQuery({
     queryKey: ["dashboard", user.id],
@@ -41,8 +55,10 @@ function Dashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl md:text-3xl font-display font-bold">Dashboard</h1>
-        <p className="text-sm text-muted-foreground mt-1">Visão geral da sua conta</p>
+        <h1 className="text-2xl md:text-3xl font-display font-bold">
+          {greeting}, <span className="text-primary">{displayName}</span> 👋
+        </h1>
+        <p className="text-sm text-muted-foreground mt-1">{welcome}</p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

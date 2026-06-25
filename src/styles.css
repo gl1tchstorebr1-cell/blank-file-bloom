@@ -60,10 +60,10 @@
   --popover: oklch(0.18 0 0);
   --popover-foreground: oklch(1 0 0);
 
-  /* Roxo accent #8b5cf6 */
-  --primary: oklch(0.62 0.22 295);
+  /* Gl1tch azul elétrico #1e90ff */
+  --primary: oklch(0.66 0.19 248);
   --primary-foreground: oklch(1 0 0);
-  --primary-glow: oklch(0.56 0.24 293);    /* #7c3aed */
+  --primary-glow: oklch(0.72 0.17 235);    /* ciano-azul */
 
   --secondary: oklch(0.25 0 0);
   --secondary-foreground: oklch(1 0 0);

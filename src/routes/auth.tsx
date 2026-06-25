@@ -134,9 +134,14 @@ function AuthPage() {
 
             <TabsContent value="signup" className="mt-6 space-y-4">
               <form onSubmit={handleSignup} className="space-y-4">
-                <Field icon={<UserIcon className="size-4" />} label="Nome completo">
-                  <Input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Seu nome" className="pl-9" />
-                </Field>
+                <div className="grid grid-cols-2 gap-3">
+                  <Field icon={<UserIcon className="size-4" />} label="Nome">
+                    <Input required value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="João" className="pl-9" />
+                  </Field>
+                  <Field icon={<UserIcon className="size-4" />} label="Sobrenome">
+                    <Input required value={lastName} onChange={(e) => setLastName(e.target.value)} placeholder="Silva" className="pl-9" />
+                  </Field>
+                </div>
                 <Field icon={<Mail className="size-4" />} label="Email">
                   <Input type="email" required value={signEmail} onChange={(e) => setSignEmail(e.target.value)} placeholder="voce@email.com" className="pl-9" />
                 </Field>

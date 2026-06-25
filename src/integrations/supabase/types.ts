@@ -14,6 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_health_events: {
+        Row: {
+          created_at: string
+          event_type: string
+          id: string
+          key_id: string
+          notes: string | null
+          product_id: string | null
+          reported_by: string | null
+          resolved_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          event_type: string
+          id?: string
+          key_id: string
+          notes?: string | null
+          product_id?: string | null
+          reported_by?: string | null
+          resolved_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          event_type?: string
+          id?: string
+          key_id?: string
+          notes?: string | null
+          product_id?: string | null
+          reported_by?: string | null
+          resolved_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "account_health_events_key_id_fkey"
+            columns: ["key_id"]
+            isOneToOne: false
+            referencedRelation: "product_keys"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "account_health_events_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       announcements: {
         Row: {
           content: Json
@@ -107,6 +158,39 @@ export type Database = {
           uses_per_customer?: number
           valid_from?: string | null
           valid_until?: string | null
+        }
+        Relationships: []
+      }
+      customer_blacklist: {
+        Row: {
+          cpf: string | null
+          created_at: string
+          created_by: string | null
+          email: string | null
+          id: string
+          reason: string
+          severity: string
+          updated_at: string
+        }
+        Insert: {
+          cpf?: string | null
+          created_at?: string
+          created_by?: string | null
+          email?: string | null
+          id?: string
+          reason: string
+          severity?: string
+          updated_at?: string
+        }
+        Update: {
+          cpf?: string | null
+          created_at?: string
+          created_by?: string | null
+          email?: string | null
+          id?: string
+          reason?: string
+          severity?: string
+          updated_at?: string
         }
         Relationships: []
       }

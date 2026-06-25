@@ -194,6 +194,41 @@ export type Database = {
         }
         Relationships: []
       }
+      faq_resolution_log: {
+        Row: {
+          article_id: string | null
+          created_at: string
+          id: string
+          issue_type: string
+          resolved: boolean
+          user_id: string | null
+        }
+        Insert: {
+          article_id?: string | null
+          created_at?: string
+          id?: string
+          issue_type: string
+          resolved: boolean
+          user_id?: string | null
+        }
+        Update: {
+          article_id?: string | null
+          created_at?: string
+          id?: string
+          issue_type?: string
+          resolved?: boolean
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "faq_resolution_log_article_id_fkey"
+            columns: ["article_id"]
+            isOneToOne: false
+            referencedRelation: "help_articles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       help_articles: {
         Row: {
           category_id: string
@@ -407,6 +442,36 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      onboarding_checklist: {
+        Row: {
+          dismissed: boolean
+          first_purchase: boolean
+          joined_discord: boolean
+          profile_completed: boolean
+          reviewed_product: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          dismissed?: boolean
+          first_purchase?: boolean
+          joined_discord?: boolean
+          profile_completed?: boolean
+          reviewed_product?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          dismissed?: boolean
+          first_purchase?: boolean
+          joined_discord?: boolean
+          profile_completed?: boolean
+          reviewed_product?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       orders: {
         Row: {
@@ -739,6 +804,8 @@ export type Database = {
           customer_tag: string | null
           full_name: string | null
           id: string
+          loyalty_points: number
+          referral_code: string | null
           updated_at: string
         }
         Insert: {
@@ -747,6 +814,8 @@ export type Database = {
           customer_tag?: string | null
           full_name?: string | null
           id: string
+          loyalty_points?: number
+          referral_code?: string | null
           updated_at?: string
         }
         Update: {
@@ -755,7 +824,39 @@ export type Database = {
           customer_tag?: string | null
           full_name?: string | null
           id?: string
+          loyalty_points?: number
+          referral_code?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      referrals: {
+        Row: {
+          converted_at: string | null
+          created_at: string
+          id: string
+          referred_id: string
+          referrer_id: string
+          reward_points: number
+          status: string
+        }
+        Insert: {
+          converted_at?: string | null
+          created_at?: string
+          id?: string
+          referred_id: string
+          referrer_id: string
+          reward_points?: number
+          status?: string
+        }
+        Update: {
+          converted_at?: string | null
+          created_at?: string
+          id?: string
+          referred_id?: string
+          referrer_id?: string
+          reward_points?: number
+          status?: string
         }
         Relationships: []
       }

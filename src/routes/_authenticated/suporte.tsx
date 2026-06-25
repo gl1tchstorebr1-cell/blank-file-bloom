@@ -77,7 +77,7 @@ function SuportePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl md:text-3xl font-display font-bold">Central de Suporte</h1>
+        <TextType as="h1" className="text-2xl md:text-3xl font-display font-bold" text={["Central de Suporte", "Fale conosco", "Estamos aqui pra ajudar"]} typingSpeed={60} pauseDuration={2500} />
         <p className="text-sm text-muted-foreground mt-1">Estamos aqui para ajudar</p>
       </div>
 

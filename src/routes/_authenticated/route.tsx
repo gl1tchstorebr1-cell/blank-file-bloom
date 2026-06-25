@@ -94,7 +94,7 @@ function AuthLayout() {
       <div className="flex-1 md:ml-60 pb-20 md:pb-0">
         <header className="md:hidden sticky top-0 z-20 flex items-center justify-between p-4 border-b border-border bg-background/80 backdrop-blur">
           <Button variant="ghost" size="icon" onClick={() => setOpen(true)}><Menu className="size-5" /></Button>
-          <span className="font-display font-bold text-lg">GL<span className="text-primary">1</span>TCH</span>
+          <BrandLogo size={32} />
           <div className="w-9" />
         </header>
         <main className="p-4 md:p-8 max-w-7xl mx-auto">

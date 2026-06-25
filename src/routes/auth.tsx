@@ -51,17 +51,24 @@ function AuthPage() {
 
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault();
+    const fName = firstName.trim();
+    const lName = lastName.trim();
+    if (!fName || !lName) return toast.error("Informe nome e sobrenome");
     if (signPwd !== signPwd2) return toast.error("As senhas não coincidem");
     if (!agree) return toast.error("Aceite os termos para continuar");
     setLoading(true);
-    const { error } = await supabase.auth.signUp({
+    const fullName = `${fName} ${lName}`;
+    const { data, error } = await supabase.auth.signUp({
       email: signEmail,
       password: signPwd,
       options: {
         emailRedirectTo: window.location.origin,
-        data: { full_name: name },
+        data: { full_name: fullName, first_name: fName, last_name: lName },
       },
     });
+    if (!error && data.user) {
+      await supabase.from("profiles").upsert({ id: data.user.id, full_name: fullName });
+    }
     setLoading(false);
     if (error) return toast.error(error.message);
     toast.success("Conta criada! Verifique seu email.");

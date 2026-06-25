@@ -115,6 +115,38 @@ function AdminHelp() {
     },
   });
 
+  const togglePub = useMutation({
+    mutationFn: async ({ id, is_published }: { id: string; is_published: boolean }) => {
+      const { error } = await supabase.from("help_articles").update({ is_published }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: (_d, v) => {
+      toast.success(v.is_published ? "Artigo publicado" : "Artigo despublicado");
+      qc.invalidateQueries({ queryKey: ["admin-articles"] });
+      qc.invalidateQueries({ queryKey: ["help-articles"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const toggleCatPub = useMutation({
+    mutationFn: async ({ id, is_published }: { id: string; is_published: boolean }) => {
+      const { error } = await supabase.from("help_categories").update({ is_published }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["admin-categories"] });
+      qc.invalidateQueries({ queryKey: ["help-categories"] });
+    },
+  });
+
+  const [search, setSearch] = useState("");
+  const [filterCat, setFilterCat] = useState<string>("all");
+  const filteredArticles = (articles ?? []).filter((a) => {
+    if (filterCat !== "all" && a.category_id !== filterCat) return false;
+    if (search && !`${a.title} ${a.slug} ${a.excerpt ?? ""}`.toLowerCase().includes(search.toLowerCase())) return false;
+    return true;
+  });
+
   if (checking) return <p className="text-muted-foreground text-sm">Verificando permissões…</p>;
 
   if (!isAdmin) {

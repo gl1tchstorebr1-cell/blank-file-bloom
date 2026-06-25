@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { StatusBadge, EmptyState } from "./dashboard";
+import { TutorialButton } from "@/components/key-extras";
 import TextType from "@/components/text-type";
 
 export const Route = createFileRoute("/_authenticated/keys")({
@@ -128,6 +129,7 @@ function KeyCard({ k }: { k: any }) {
         <span>Comprado em {new Date(k.created_at).toLocaleDateString("pt-BR")}</span>
         <span>{k.valid_until ? `Válido até ${new Date(k.valid_until).toLocaleDateString("pt-BR")}` : "Vitalício"}</span>
       </div>
+      <TutorialButton productName={k.product_name} />
     </div>
   );
 }

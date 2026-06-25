@@ -598,6 +598,57 @@ export type Database = {
           },
         ]
       }
+      product_reviews: {
+        Row: {
+          comment: string | null
+          created_at: string
+          id: string
+          is_published: boolean
+          order_id: string | null
+          product_id: string
+          rating: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          comment?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          order_id?: string | null
+          product_id: string
+          rating: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          comment?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          order_id?: string | null
+          product_id?: string
+          rating?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_reviews_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_reviews_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           category_id: string | null
@@ -619,6 +670,7 @@ export type Database = {
           slug: string
           tags: string[] | null
           total_sales: number
+          tutorial_md: string | null
           updated_at: string
           warranty_days: number
         }
@@ -642,6 +694,7 @@ export type Database = {
           slug: string
           tags?: string[] | null
           total_sales?: number
+          tutorial_md?: string | null
           updated_at?: string
           warranty_days?: number
         }
@@ -665,6 +718,7 @@ export type Database = {
           slug?: string
           tags?: string[] | null
           total_sales?: number
+          tutorial_md?: string | null
           updated_at?: string
           warranty_days?: number
         }
@@ -881,6 +935,39 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_coupons: {
+        Row: {
+          code: string
+          created_at: string
+          discount_percent: number
+          expires_at: string
+          id: string
+          reason: string | null
+          used_at: string | null
+          user_id: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          discount_percent: number
+          expires_at: string
+          id?: string
+          reason?: string | null
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          discount_percent?: number
+          expires_at?: string
+          id?: string
+          reason?: string | null
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       user_roles: {
         Row: {

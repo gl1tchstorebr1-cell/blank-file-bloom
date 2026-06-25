@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { StatusBadge, EmptyState } from "./dashboard";
+import { OrderProgress } from "@/components/order-progress";
 import TextType from "@/components/text-type";
 
 export const Route = createFileRoute("/_authenticated/pedidos")({
@@ -81,25 +82,28 @@ function PedidosPage() {
       ) : (
         <div className="space-y-3">
           {filtered.map((o) => (
-            <div key={o.id} className="glass-card rounded-xl p-4 flex flex-col sm:flex-row gap-4 sm:items-center">
-              <div className="size-16 rounded-lg bg-surface-2 border border-border flex items-center justify-center overflow-hidden shrink-0">
-                {o.product_image ? <img src={o.product_image} alt="" className="size-full object-cover" /> : <KeyRound className="size-6 text-muted-foreground" />}
+            <div key={o.id} className="glass-card rounded-xl p-4 space-y-3">
+              <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
+                <div className="size-16 rounded-lg bg-surface-2 border border-border flex items-center justify-center overflow-hidden shrink-0">
+                  {o.product_image ? <img src={o.product_image} alt="" className="size-full object-cover" /> : <KeyRound className="size-6 text-muted-foreground" />}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-semibold">{o.product_name}</p>
+                  <p className="text-xs text-muted-foreground font-mono mt-0.5">#{o.order_code}</p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {new Date(o.created_at).toLocaleString("pt-BR", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 sm:flex-col sm:items-end">
+                  <span className="font-mono text-success font-semibold">R$ {Number(o.amount_paid).toFixed(2)}</span>
+                  <StatusBadge status={o.status} />
+                </div>
+                <div className="flex gap-2 sm:flex-col">
+                  <Link to="/keys"><Button size="sm" variant="outline" className="w-full"><KeyRound className="size-3 mr-1" />Keys</Button></Link>
+                  <Link to="/suporte"><Button size="sm" variant="ghost" className="w-full"><LifeBuoy className="size-3 mr-1" />Suporte</Button></Link>
+                </div>
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold">{o.product_name}</p>
-                <p className="text-xs text-muted-foreground font-mono mt-0.5">#{o.order_code}</p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  {new Date(o.created_at).toLocaleString("pt-BR", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}
-                </p>
-              </div>
-              <div className="flex items-center gap-3 sm:flex-col sm:items-end">
-                <span className="font-mono text-success font-semibold">R$ {Number(o.amount_paid).toFixed(2)}</span>
-                <StatusBadge status={o.status} />
-              </div>
-              <div className="flex gap-2 sm:flex-col">
-                <Link to="/keys"><Button size="sm" variant="outline" className="w-full"><KeyRound className="size-3 mr-1" />Keys</Button></Link>
-                <Link to="/suporte"><Button size="sm" variant="ghost" className="w-full"><LifeBuoy className="size-3 mr-1" />Suporte</Button></Link>
-              </div>
+              <OrderProgress status={o.status} />
             </div>
           ))}
         </div>

@@ -15,6 +15,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AjudaIndexRouteImport } from './routes/ajuda.index'
 import { Route as AjudaCategoryRouteImport } from './routes/ajuda.$category'
+import { Route as AuthenticatedTimelineRouteImport } from './routes/_authenticated/timeline'
 import { Route as AuthenticatedSuporteRouteImport } from './routes/_authenticated/suporte'
 import { Route as AuthenticatedPedidosRouteImport } from './routes/_authenticated/pedidos'
 import { Route as AuthenticatedKeysRouteImport } from './routes/_authenticated/keys'
@@ -32,6 +33,7 @@ import { Route as AuthenticatedAdminLogsRouteImport } from './routes/_authentica
 import { Route as AuthenticatedAdminKeysRouteImport } from './routes/_authenticated/admin.keys'
 import { Route as AuthenticatedAdminFeriasRouteImport } from './routes/_authenticated/admin.ferias'
 import { Route as AuthenticatedAdminExportarRouteImport } from './routes/_authenticated/admin.exportar'
+import { Route as AuthenticatedAdminEngajamentoRouteImport } from './routes/_authenticated/admin.engajamento'
 import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin.dashboard'
 import { Route as AuthenticatedAdminCuponsRouteImport } from './routes/_authenticated/admin.cupons'
 import { Route as AuthenticatedAdminContasRouteImport } from './routes/_authenticated/admin.contas'
@@ -76,6 +78,11 @@ const AjudaCategoryRoute = AjudaCategoryRouteImport.update({
   id: '/$category',
   path: '/$category',
   getParentRoute: () => AjudaRoute,
+} as any)
+const AuthenticatedTimelineRoute = AuthenticatedTimelineRouteImport.update({
+  id: '/timeline',
+  path: '/timeline',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedSuporteRoute = AuthenticatedSuporteRouteImport.update({
   id: '/suporte',
@@ -168,6 +175,12 @@ const AuthenticatedAdminExportarRoute =
   AuthenticatedAdminExportarRouteImport.update({
     id: '/exportar',
     path: '/exportar',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminEngajamentoRoute =
+  AuthenticatedAdminEngajamentoRouteImport.update({
+    id: '/engajamento',
+    path: '/engajamento',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminDashboardRoute =
@@ -270,6 +283,7 @@ export interface FileRoutesByFullPath {
   '/keys': typeof AuthenticatedKeysRoute
   '/pedidos': typeof AuthenticatedPedidosRoute
   '/suporte': typeof AuthenticatedSuporteRoute
+  '/timeline': typeof AuthenticatedTimelineRoute
   '/ajuda/$category': typeof AjudaCategoryRouteWithChildren
   '/ajuda/': typeof AjudaIndexRoute
   '/admin/administradores': typeof AuthenticatedAdminAdministradoresRoute
@@ -283,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/admin/contas': typeof AuthenticatedAdminContasRoute
   '/admin/cupons': typeof AuthenticatedAdminCuponsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/admin/engajamento': typeof AuthenticatedAdminEngajamentoRoute
   '/admin/exportar': typeof AuthenticatedAdminExportarRoute
   '/admin/ferias': typeof AuthenticatedAdminFeriasRoute
   '/admin/keys': typeof AuthenticatedAdminKeysRoute
@@ -307,6 +322,7 @@ export interface FileRoutesByTo {
   '/keys': typeof AuthenticatedKeysRoute
   '/pedidos': typeof AuthenticatedPedidosRoute
   '/suporte': typeof AuthenticatedSuporteRoute
+  '/timeline': typeof AuthenticatedTimelineRoute
   '/ajuda/$category': typeof AjudaCategoryRouteWithChildren
   '/ajuda': typeof AjudaIndexRoute
   '/admin/administradores': typeof AuthenticatedAdminAdministradoresRoute
@@ -320,6 +336,7 @@ export interface FileRoutesByTo {
   '/admin/contas': typeof AuthenticatedAdminContasRoute
   '/admin/cupons': typeof AuthenticatedAdminCuponsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/admin/engajamento': typeof AuthenticatedAdminEngajamentoRoute
   '/admin/exportar': typeof AuthenticatedAdminExportarRoute
   '/admin/ferias': typeof AuthenticatedAdminFeriasRoute
   '/admin/keys': typeof AuthenticatedAdminKeysRoute
@@ -348,6 +365,7 @@ export interface FileRoutesById {
   '/_authenticated/keys': typeof AuthenticatedKeysRoute
   '/_authenticated/pedidos': typeof AuthenticatedPedidosRoute
   '/_authenticated/suporte': typeof AuthenticatedSuporteRoute
+  '/_authenticated/timeline': typeof AuthenticatedTimelineRoute
   '/ajuda/$category': typeof AjudaCategoryRouteWithChildren
   '/ajuda/': typeof AjudaIndexRoute
   '/_authenticated/admin/administradores': typeof AuthenticatedAdminAdministradoresRoute
@@ -361,6 +379,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/contas': typeof AuthenticatedAdminContasRoute
   '/_authenticated/admin/cupons': typeof AuthenticatedAdminCuponsRoute
   '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/_authenticated/admin/engajamento': typeof AuthenticatedAdminEngajamentoRoute
   '/_authenticated/admin/exportar': typeof AuthenticatedAdminExportarRoute
   '/_authenticated/admin/ferias': typeof AuthenticatedAdminFeriasRoute
   '/_authenticated/admin/keys': typeof AuthenticatedAdminKeysRoute
@@ -389,6 +408,7 @@ export interface FileRouteTypes {
     | '/keys'
     | '/pedidos'
     | '/suporte'
+    | '/timeline'
     | '/ajuda/$category'
     | '/ajuda/'
     | '/admin/administradores'
@@ -402,6 +422,7 @@ export interface FileRouteTypes {
     | '/admin/contas'
     | '/admin/cupons'
     | '/admin/dashboard'
+    | '/admin/engajamento'
     | '/admin/exportar'
     | '/admin/ferias'
     | '/admin/keys'
@@ -426,6 +447,7 @@ export interface FileRouteTypes {
     | '/keys'
     | '/pedidos'
     | '/suporte'
+    | '/timeline'
     | '/ajuda/$category'
     | '/ajuda'
     | '/admin/administradores'
@@ -439,6 +461,7 @@ export interface FileRouteTypes {
     | '/admin/contas'
     | '/admin/cupons'
     | '/admin/dashboard'
+    | '/admin/engajamento'
     | '/admin/exportar'
     | '/admin/ferias'
     | '/admin/keys'
@@ -466,6 +489,7 @@ export interface FileRouteTypes {
     | '/_authenticated/keys'
     | '/_authenticated/pedidos'
     | '/_authenticated/suporte'
+    | '/_authenticated/timeline'
     | '/ajuda/$category'
     | '/ajuda/'
     | '/_authenticated/admin/administradores'
@@ -479,6 +503,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/contas'
     | '/_authenticated/admin/cupons'
     | '/_authenticated/admin/dashboard'
+    | '/_authenticated/admin/engajamento'
     | '/_authenticated/admin/exportar'
     | '/_authenticated/admin/ferias'
     | '/_authenticated/admin/keys'
@@ -548,6 +573,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/ajuda/$category'
       preLoaderRoute: typeof AjudaCategoryRouteImport
       parentRoute: typeof AjudaRoute
+    }
+    '/_authenticated/timeline': {
+      id: '/_authenticated/timeline'
+      path: '/timeline'
+      fullPath: '/timeline'
+      preLoaderRoute: typeof AuthenticatedTimelineRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/suporte': {
       id: '/_authenticated/suporte'
@@ -666,6 +698,13 @@ declare module '@tanstack/react-router' {
       path: '/exportar'
       fullPath: '/admin/exportar'
       preLoaderRoute: typeof AuthenticatedAdminExportarRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/engajamento': {
+      id: '/_authenticated/admin/engajamento'
+      path: '/engajamento'
+      fullPath: '/admin/engajamento'
+      preLoaderRoute: typeof AuthenticatedAdminEngajamentoRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/dashboard': {
@@ -816,6 +855,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminContasRoute: typeof AuthenticatedAdminContasRoute
   AuthenticatedAdminCuponsRoute: typeof AuthenticatedAdminCuponsRoute
   AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
+  AuthenticatedAdminEngajamentoRoute: typeof AuthenticatedAdminEngajamentoRoute
   AuthenticatedAdminExportarRoute: typeof AuthenticatedAdminExportarRoute
   AuthenticatedAdminFeriasRoute: typeof AuthenticatedAdminFeriasRoute
   AuthenticatedAdminKeysRoute: typeof AuthenticatedAdminKeysRoute
@@ -841,6 +881,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminContasRoute: AuthenticatedAdminContasRoute,
   AuthenticatedAdminCuponsRoute: AuthenticatedAdminCuponsRoute,
   AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
+  AuthenticatedAdminEngajamentoRoute: AuthenticatedAdminEngajamentoRoute,
   AuthenticatedAdminExportarRoute: AuthenticatedAdminExportarRoute,
   AuthenticatedAdminFeriasRoute: AuthenticatedAdminFeriasRoute,
   AuthenticatedAdminKeysRoute: AuthenticatedAdminKeysRoute,
@@ -863,6 +904,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedKeysRoute: typeof AuthenticatedKeysRoute
   AuthenticatedPedidosRoute: typeof AuthenticatedPedidosRoute
   AuthenticatedSuporteRoute: typeof AuthenticatedSuporteRoute
+  AuthenticatedTimelineRoute: typeof AuthenticatedTimelineRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -872,6 +914,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedKeysRoute: AuthenticatedKeysRoute,
   AuthenticatedPedidosRoute: AuthenticatedPedidosRoute,
   AuthenticatedSuporteRoute: AuthenticatedSuporteRoute,
+  AuthenticatedTimelineRoute: AuthenticatedTimelineRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

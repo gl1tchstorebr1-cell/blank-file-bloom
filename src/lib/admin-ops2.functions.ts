@@ -110,7 +110,7 @@ export const exportOrdersRange = createServerFn({ method: "POST" })
     await assertAdmin(context);
     const { data: orders, error } = await context.supabase
       .from("orders")
-      .select("order_code, product_name, amount_paid, discount_amount, status, payment_method, created_at, customer_email")
+      .select("order_code, product_name, amount_paid, discount_amount, status, payment_method, created_at")
       .gte("created_at", data.from)
       .lte("created_at", data.to)
       .order("created_at", { ascending: true });

@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
 import { BrandLogo } from "@/components/brand-logo";
+import { SovereignButton } from "@/components/sovereign-button";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -120,9 +121,7 @@ function AuthPage() {
                     {showPwd ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                   </button>
                 </Field>
-                <Button type="submit" disabled={loading} className="w-full btn-glow">
-                  {loading ? <Loader2 className="size-4 animate-spin" /> : "Entrar"}
-                </Button>
+                <SovereignButton type="submit" loading={loading} label="Entrar" />
               </form>
 
               <Divider />

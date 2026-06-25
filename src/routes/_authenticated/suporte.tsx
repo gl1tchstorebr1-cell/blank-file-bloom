@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StatusBadge, EmptyState } from "./dashboard";
+import TextType from "@/components/text-type";
 
 const ISSUE_TYPES = [
   "Não recebi minha key",

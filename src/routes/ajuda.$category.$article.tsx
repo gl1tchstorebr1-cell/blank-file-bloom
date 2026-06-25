@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { ArrowLeft, Calendar, Eye, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import TextType from "@/components/text-type";
 
 export const Route = createFileRoute("/ajuda/$category/$article")({
   ssr: false,

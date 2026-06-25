@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { Package, KeyRound, Wallet, LifeBuoy, Copy, ArrowRight } from "lucide-react";
+import { Package, KeyRound, Wallet, LifeBuoy, Copy, ArrowRight, Tag } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
@@ -65,6 +65,9 @@ function Dashboard() {
         />
         <p className="text-sm text-muted-foreground mt-1">{welcome}</p>
       </div>
+
+
+      <ActiveCouponBanner userId={user.id} />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map((s) => {
@@ -166,4 +169,41 @@ export function StatusBadge({ status }: { status: string }) {
 
 export function EmptyState({ text }: { text: string }) {
   return <div className="text-center py-10 text-sm text-muted-foreground">{text}</div>;
+}
+
+function ActiveCouponBanner({ userId }: { userId: string }) {
+  const { data: coupon } = useQuery({
+    queryKey: ["active-coupon", userId],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("user_coupons")
+        .select("code, discount_percent, reason, expires_at")
+        .is("used_at", null)
+        .gt("expires_at", new Date().toISOString())
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      return data;
+    },
+  });
+  if (!coupon) return null;
+  return (
+    <div className="glass-card rounded-xl p-4 border border-primary/40 bg-primary/5 flex items-center gap-3">
+      <div className="size-10 rounded-lg bg-primary/20 border border-primary/30 flex items-center justify-center shrink-0">
+        <Tag className="size-5 text-primary" />
+      </div>
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-medium">🎁 {coupon.reason ?? `Cupom exclusivo de ${coupon.discount_percent}% para você`}</p>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          Código: <code className="font-mono text-primary">{coupon.code}</code> • válido até {new Date(coupon.expires_at).toLocaleDateString("pt-BR")}
+        </p>
+      </div>
+      <Button size="sm" variant="outline" onClick={async () => {
+        await navigator.clipboard.writeText(coupon.code);
+        toast.success("Cupom copiado!");
+      }}>
+        <Copy className="size-3 mr-1" /> Copiar
+      </Button>
+    </div>
+  );
 }

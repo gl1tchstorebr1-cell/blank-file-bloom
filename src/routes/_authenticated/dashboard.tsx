@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
 import { Package, KeyRound, Wallet, LifeBuoy, Copy, ArrowRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { timeGreeting, randomWelcome, firstName } from "@/lib/greeting";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   component: Dashboard,

@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { StatusBadge, EmptyState } from "./dashboard";
+import TextType from "@/components/text-type";
 
 export const Route = createFileRoute("/_authenticated/keys")({
   component: KeysPage,

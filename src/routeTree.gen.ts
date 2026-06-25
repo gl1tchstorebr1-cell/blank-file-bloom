@@ -23,12 +23,15 @@ import { Route as AuthenticatedConfiguracoesRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AjudaCategoryArticleRouteImport } from './routes/ajuda.$category.$article'
+import { Route as AuthenticatedAdminTrocasRouteImport } from './routes/_authenticated/admin.trocas'
 import { Route as AuthenticatedAdminSuporteRouteImport } from './routes/_authenticated/admin.suporte'
 import { Route as AuthenticatedAdminReposicaoRouteImport } from './routes/_authenticated/admin.reposicao'
 import { Route as AuthenticatedAdminProdutosRouteImport } from './routes/_authenticated/admin.produtos'
 import { Route as AuthenticatedAdminPedidosRouteImport } from './routes/_authenticated/admin.pedidos'
 import { Route as AuthenticatedAdminLogsRouteImport } from './routes/_authenticated/admin.logs'
 import { Route as AuthenticatedAdminKeysRouteImport } from './routes/_authenticated/admin.keys'
+import { Route as AuthenticatedAdminFeriasRouteImport } from './routes/_authenticated/admin.ferias'
+import { Route as AuthenticatedAdminExportarRouteImport } from './routes/_authenticated/admin.exportar'
 import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin.dashboard'
 import { Route as AuthenticatedAdminCuponsRouteImport } from './routes/_authenticated/admin.cupons'
 import { Route as AuthenticatedAdminContasRouteImport } from './routes/_authenticated/admin.contas'
@@ -41,6 +44,7 @@ import { Route as AuthenticatedAdminAnalyticsRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminAjudaRouteImport } from './routes/_authenticated/admin.ajuda'
 import { Route as AuthenticatedAdminAdministradoresRouteImport } from './routes/_authenticated/admin.administradores'
 import { Route as ApiPublicWebhooksMercadopagoRouteImport } from './routes/api/public/webhooks/mercadopago'
+import { Route as ApiPublicHooksWeeklyReportRouteImport } from './routes/api/public/hooks/weekly-report'
 import { Route as AuthenticatedAdminSuporteIdRouteImport } from './routes/_authenticated/admin.suporte.$id'
 import { Route as AuthenticatedAdminClientesIdRouteImport } from './routes/_authenticated/admin.clientes.$id'
 
@@ -114,6 +118,12 @@ const AjudaCategoryArticleRoute = AjudaCategoryArticleRouteImport.update({
   path: '/$article',
   getParentRoute: () => AjudaCategoryRoute,
 } as any)
+const AuthenticatedAdminTrocasRoute =
+  AuthenticatedAdminTrocasRouteImport.update({
+    id: '/trocas',
+    path: '/trocas',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminSuporteRoute =
   AuthenticatedAdminSuporteRouteImport.update({
     id: '/suporte',
@@ -148,6 +158,18 @@ const AuthenticatedAdminKeysRoute = AuthenticatedAdminKeysRouteImport.update({
   path: '/keys',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminFeriasRoute =
+  AuthenticatedAdminFeriasRouteImport.update({
+    id: '/ferias',
+    path: '/ferias',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminExportarRoute =
+  AuthenticatedAdminExportarRouteImport.update({
+    id: '/exportar',
+    path: '/exportar',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminDashboardRoute =
   AuthenticatedAdminDashboardRouteImport.update({
     id: '/dashboard',
@@ -219,6 +241,12 @@ const ApiPublicWebhooksMercadopagoRoute =
     path: '/api/public/webhooks/mercadopago',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicHooksWeeklyReportRoute =
+  ApiPublicHooksWeeklyReportRouteImport.update({
+    id: '/api/public/hooks/weekly-report',
+    path: '/api/public/hooks/weekly-report',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAdminSuporteIdRoute =
   AuthenticatedAdminSuporteIdRouteImport.update({
     id: '/$id',
@@ -255,16 +283,20 @@ export interface FileRoutesByFullPath {
   '/admin/contas': typeof AuthenticatedAdminContasRoute
   '/admin/cupons': typeof AuthenticatedAdminCuponsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/admin/exportar': typeof AuthenticatedAdminExportarRoute
+  '/admin/ferias': typeof AuthenticatedAdminFeriasRoute
   '/admin/keys': typeof AuthenticatedAdminKeysRoute
   '/admin/logs': typeof AuthenticatedAdminLogsRoute
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/admin/reposicao': typeof AuthenticatedAdminReposicaoRoute
   '/admin/suporte': typeof AuthenticatedAdminSuporteRouteWithChildren
+  '/admin/trocas': typeof AuthenticatedAdminTrocasRoute
   '/ajuda/$category/$article': typeof AjudaCategoryArticleRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/clientes/$id': typeof AuthenticatedAdminClientesIdRoute
   '/admin/suporte/$id': typeof AuthenticatedAdminSuporteIdRoute
+  '/api/public/hooks/weekly-report': typeof ApiPublicHooksWeeklyReportRoute
   '/api/public/webhooks/mercadopago': typeof ApiPublicWebhooksMercadopagoRoute
 }
 export interface FileRoutesByTo {
@@ -288,16 +320,20 @@ export interface FileRoutesByTo {
   '/admin/contas': typeof AuthenticatedAdminContasRoute
   '/admin/cupons': typeof AuthenticatedAdminCuponsRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/admin/exportar': typeof AuthenticatedAdminExportarRoute
+  '/admin/ferias': typeof AuthenticatedAdminFeriasRoute
   '/admin/keys': typeof AuthenticatedAdminKeysRoute
   '/admin/logs': typeof AuthenticatedAdminLogsRoute
   '/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/admin/reposicao': typeof AuthenticatedAdminReposicaoRoute
   '/admin/suporte': typeof AuthenticatedAdminSuporteRouteWithChildren
+  '/admin/trocas': typeof AuthenticatedAdminTrocasRoute
   '/ajuda/$category/$article': typeof AjudaCategoryArticleRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/clientes/$id': typeof AuthenticatedAdminClientesIdRoute
   '/admin/suporte/$id': typeof AuthenticatedAdminSuporteIdRoute
+  '/api/public/hooks/weekly-report': typeof ApiPublicHooksWeeklyReportRoute
   '/api/public/webhooks/mercadopago': typeof ApiPublicWebhooksMercadopagoRoute
 }
 export interface FileRoutesById {
@@ -325,16 +361,20 @@ export interface FileRoutesById {
   '/_authenticated/admin/contas': typeof AuthenticatedAdminContasRoute
   '/_authenticated/admin/cupons': typeof AuthenticatedAdminCuponsRoute
   '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/_authenticated/admin/exportar': typeof AuthenticatedAdminExportarRoute
+  '/_authenticated/admin/ferias': typeof AuthenticatedAdminFeriasRoute
   '/_authenticated/admin/keys': typeof AuthenticatedAdminKeysRoute
   '/_authenticated/admin/logs': typeof AuthenticatedAdminLogsRoute
   '/_authenticated/admin/pedidos': typeof AuthenticatedAdminPedidosRoute
   '/_authenticated/admin/produtos': typeof AuthenticatedAdminProdutosRoute
   '/_authenticated/admin/reposicao': typeof AuthenticatedAdminReposicaoRoute
   '/_authenticated/admin/suporte': typeof AuthenticatedAdminSuporteRouteWithChildren
+  '/_authenticated/admin/trocas': typeof AuthenticatedAdminTrocasRoute
   '/ajuda/$category/$article': typeof AjudaCategoryArticleRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/clientes/$id': typeof AuthenticatedAdminClientesIdRoute
   '/_authenticated/admin/suporte/$id': typeof AuthenticatedAdminSuporteIdRoute
+  '/api/public/hooks/weekly-report': typeof ApiPublicHooksWeeklyReportRoute
   '/api/public/webhooks/mercadopago': typeof ApiPublicWebhooksMercadopagoRoute
 }
 export interface FileRouteTypes {
@@ -362,16 +402,20 @@ export interface FileRouteTypes {
     | '/admin/contas'
     | '/admin/cupons'
     | '/admin/dashboard'
+    | '/admin/exportar'
+    | '/admin/ferias'
     | '/admin/keys'
     | '/admin/logs'
     | '/admin/pedidos'
     | '/admin/produtos'
     | '/admin/reposicao'
     | '/admin/suporte'
+    | '/admin/trocas'
     | '/ajuda/$category/$article'
     | '/admin/'
     | '/admin/clientes/$id'
     | '/admin/suporte/$id'
+    | '/api/public/hooks/weekly-report'
     | '/api/public/webhooks/mercadopago'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -395,16 +439,20 @@ export interface FileRouteTypes {
     | '/admin/contas'
     | '/admin/cupons'
     | '/admin/dashboard'
+    | '/admin/exportar'
+    | '/admin/ferias'
     | '/admin/keys'
     | '/admin/logs'
     | '/admin/pedidos'
     | '/admin/produtos'
     | '/admin/reposicao'
     | '/admin/suporte'
+    | '/admin/trocas'
     | '/ajuda/$category/$article'
     | '/admin'
     | '/admin/clientes/$id'
     | '/admin/suporte/$id'
+    | '/api/public/hooks/weekly-report'
     | '/api/public/webhooks/mercadopago'
   id:
     | '__root__'
@@ -431,16 +479,20 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/contas'
     | '/_authenticated/admin/cupons'
     | '/_authenticated/admin/dashboard'
+    | '/_authenticated/admin/exportar'
+    | '/_authenticated/admin/ferias'
     | '/_authenticated/admin/keys'
     | '/_authenticated/admin/logs'
     | '/_authenticated/admin/pedidos'
     | '/_authenticated/admin/produtos'
     | '/_authenticated/admin/reposicao'
     | '/_authenticated/admin/suporte'
+    | '/_authenticated/admin/trocas'
     | '/ajuda/$category/$article'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/clientes/$id'
     | '/_authenticated/admin/suporte/$id'
+    | '/api/public/hooks/weekly-report'
     | '/api/public/webhooks/mercadopago'
   fileRoutesById: FileRoutesById
 }
@@ -449,6 +501,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AjudaRoute: typeof AjudaRouteWithChildren
   AuthRoute: typeof AuthRoute
+  ApiPublicHooksWeeklyReportRoute: typeof ApiPublicHooksWeeklyReportRoute
   ApiPublicWebhooksMercadopagoRoute: typeof ApiPublicWebhooksMercadopagoRoute
 }
 
@@ -552,6 +605,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AjudaCategoryArticleRouteImport
       parentRoute: typeof AjudaCategoryRoute
     }
+    '/_authenticated/admin/trocas': {
+      id: '/_authenticated/admin/trocas'
+      path: '/trocas'
+      fullPath: '/admin/trocas'
+      preLoaderRoute: typeof AuthenticatedAdminTrocasRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/suporte': {
       id: '/_authenticated/admin/suporte'
       path: '/suporte'
@@ -592,6 +652,20 @@ declare module '@tanstack/react-router' {
       path: '/keys'
       fullPath: '/admin/keys'
       preLoaderRoute: typeof AuthenticatedAdminKeysRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/ferias': {
+      id: '/_authenticated/admin/ferias'
+      path: '/ferias'
+      fullPath: '/admin/ferias'
+      preLoaderRoute: typeof AuthenticatedAdminFeriasRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/exportar': {
+      id: '/_authenticated/admin/exportar'
+      path: '/exportar'
+      fullPath: '/admin/exportar'
+      preLoaderRoute: typeof AuthenticatedAdminExportarRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/dashboard': {
@@ -678,6 +752,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWebhooksMercadopagoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/hooks/weekly-report': {
+      id: '/api/public/hooks/weekly-report'
+      path: '/api/public/hooks/weekly-report'
+      fullPath: '/api/public/hooks/weekly-report'
+      preLoaderRoute: typeof ApiPublicHooksWeeklyReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/suporte/$id': {
       id: '/_authenticated/admin/suporte/$id'
       path: '/$id'
@@ -735,12 +816,15 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminContasRoute: typeof AuthenticatedAdminContasRoute
   AuthenticatedAdminCuponsRoute: typeof AuthenticatedAdminCuponsRoute
   AuthenticatedAdminDashboardRoute: typeof AuthenticatedAdminDashboardRoute
+  AuthenticatedAdminExportarRoute: typeof AuthenticatedAdminExportarRoute
+  AuthenticatedAdminFeriasRoute: typeof AuthenticatedAdminFeriasRoute
   AuthenticatedAdminKeysRoute: typeof AuthenticatedAdminKeysRoute
   AuthenticatedAdminLogsRoute: typeof AuthenticatedAdminLogsRoute
   AuthenticatedAdminPedidosRoute: typeof AuthenticatedAdminPedidosRoute
   AuthenticatedAdminProdutosRoute: typeof AuthenticatedAdminProdutosRoute
   AuthenticatedAdminReposicaoRoute: typeof AuthenticatedAdminReposicaoRoute
   AuthenticatedAdminSuporteRoute: typeof AuthenticatedAdminSuporteRouteWithChildren
+  AuthenticatedAdminTrocasRoute: typeof AuthenticatedAdminTrocasRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
@@ -757,12 +841,15 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminContasRoute: AuthenticatedAdminContasRoute,
   AuthenticatedAdminCuponsRoute: AuthenticatedAdminCuponsRoute,
   AuthenticatedAdminDashboardRoute: AuthenticatedAdminDashboardRoute,
+  AuthenticatedAdminExportarRoute: AuthenticatedAdminExportarRoute,
+  AuthenticatedAdminFeriasRoute: AuthenticatedAdminFeriasRoute,
   AuthenticatedAdminKeysRoute: AuthenticatedAdminKeysRoute,
   AuthenticatedAdminLogsRoute: AuthenticatedAdminLogsRoute,
   AuthenticatedAdminPedidosRoute: AuthenticatedAdminPedidosRoute,
   AuthenticatedAdminProdutosRoute: AuthenticatedAdminProdutosRoute,
   AuthenticatedAdminReposicaoRoute: AuthenticatedAdminReposicaoRoute,
   AuthenticatedAdminSuporteRoute: AuthenticatedAdminSuporteRouteWithChildren,
+  AuthenticatedAdminTrocasRoute: AuthenticatedAdminTrocasRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 
@@ -819,6 +906,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AjudaRoute: AjudaRouteWithChildren,
   AuthRoute: AuthRoute,
+  ApiPublicHooksWeeklyReportRoute: ApiPublicHooksWeeklyReportRoute,
   ApiPublicWebhooksMercadopagoRoute: ApiPublicWebhooksMercadopagoRoute,
 }
 export const routeTree = rootRouteImport

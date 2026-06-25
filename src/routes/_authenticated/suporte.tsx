@@ -98,6 +98,7 @@ function SuportePage() {
           </Select>
         </div>
         <Textarea rows={5} placeholder="Descreva o problema com detalhes…" value={desc} onChange={(e) => setDesc(e.target.value)} />
+        {issue && <FaqHelper issueType={issue} userId={user.id} />}
         <Button onClick={() => create.mutate()} disabled={create.isPending} className="btn-glow">
           {create.isPending ? <Loader2 className="size-4 animate-spin mr-2" /> : <Send className="size-4 mr-2" />}
           Abrir chamado

@@ -47,6 +47,7 @@ const NAV_GROUPS = [
     { to: "/admin/ajuda", label: "Central de Ajuda", icon: HelpCircle },
     { to: "/admin/blacklist", label: "Blacklist", icon: ShieldAlert },
     { to: "/admin/engajamento", label: "Engajamento", icon: Sparkles },
+    { to: "/admin/referrals", label: "Indicações", icon: Users },
   ]},
   { title: "Sistema", items: [
     { to: "/admin/administradores", label: "Administradores", icon: Shield },

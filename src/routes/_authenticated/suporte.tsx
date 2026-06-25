@@ -98,6 +98,7 @@ function SuportePage() {
           </Select>
         </div>
         <Textarea rows={5} placeholder="Descreva o problema com detalhes…" value={desc} onChange={(e) => setDesc(e.target.value)} />
+        {issue && <FaqHelper issueType={issue} userId={user.id} />}
         <Button onClick={() => create.mutate()} disabled={create.isPending} className="btn-glow">
           {create.isPending ? <Loader2 className="size-4 animate-spin mr-2" /> : <Send className="size-4 mr-2" />}
           Abrir chamado
@@ -184,6 +185,67 @@ function Bubble({ sender, content }: { sender: "customer" | "support"; content: 
     <div className={`flex ${isMe ? "justify-end" : "justify-start"}`}>
       <div className={`max-w-[80%] rounded-lg px-3 py-2 text-sm ${isMe ? "bg-primary text-primary-foreground" : "bg-surface-2 text-foreground border border-border"}`}>
         {content}
+      </div>
+    </div>
+  );
+}
+
+function FaqHelper({ issueType, userId }: { issueType: string; userId: string }) {
+  const [resolved, setResolved] = useState<boolean | null>(null);
+  const { data: articles = [] } = useQuery({
+    queryKey: ["faq-suggest", issueType],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("help_articles")
+        .select("id, slug, title, category_id, help_categories(slug)")
+        .eq("is_published", true)
+        .textSearch("title", issueType.split(" ").slice(0, 3).join(" "), { type: "websearch", config: "portuguese" })
+        .limit(3);
+      if (data && data.length > 0) return data;
+      const { data: fallback } = await supabase
+        .from("help_articles")
+        .select("id, slug, title, category_id, help_categories(slug)")
+        .eq("is_published", true)
+        .ilike("title", `%${issueType.split(" ")[0]}%`)
+        .limit(3);
+      return fallback ?? [];
+    },
+  });
+
+  async function mark(value: boolean, articleId?: string) {
+    setResolved(value);
+    await (supabase as unknown as { from: (t: string) => { insert: (r: unknown) => Promise<unknown> } })
+      .from("faq_resolution_log")
+      .insert({ user_id: userId, issue_type: issueType, article_id: articleId ?? null, resolved: value });
+    if (value) toast.success("Que bom! Marcamos como resolvido.");
+  }
+
+  if (articles.length === 0 || resolved === true) return null;
+
+  return (
+    <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 space-y-2">
+      <p className="text-xs font-medium text-primary">💡 Antes de abrir o ticket, talvez isso ajude:</p>
+      <ul className="space-y-1">
+        {articles.map((a) => {
+          const cat = (a as { help_categories?: { slug?: string } }).help_categories?.slug ?? "geral";
+          return (
+            <li key={a.id}>
+              <a
+                href={`/ajuda/${cat}/${a.slug}`}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => mark(false, a.id)}
+                className="text-sm text-primary hover:underline"
+              >
+                → {a.title}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="flex gap-2 pt-1">
+        <Button size="sm" variant="outline" onClick={() => mark(true)}>Resolveu minha dúvida</Button>
+        <Button size="sm" variant="ghost" onClick={() => mark(false)}>Ainda preciso de ajuda</Button>
       </div>
     </div>
   );

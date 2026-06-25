@@ -81,9 +81,9 @@ function AuthPage() {
     <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "var(--gradient-hero)" }}>
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="font-display text-5xl font-extrabold tracking-tight">
-            GL<span className="text-primary">1</span>TCH
-          </h1>
+          <div className="flex justify-center">
+            <BrandLogo size={88} />
+          </div>
           <p className="mt-2 text-sm text-muted-foreground">Acesse sua área do cliente</p>
         </div>
 

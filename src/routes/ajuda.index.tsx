@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Search, Rocket, CreditCard, Key, Shield, LifeBuoy, FileText, ChevronRight, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import TextType from "@/components/text-type";
 
 export const Route = createFileRoute("/ajuda/")({
   head: () => ({

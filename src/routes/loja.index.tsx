@@ -282,7 +282,7 @@ function CountUp({ value, duration = 2200 }: { value: string; duration?: number 
     const start = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
+      const eased = 1 - Math.pow(1 - t, 5);
       setDisplay(target * eased);
       if (t < 1) rafRef.current = requestAnimationFrame(tick);
     };

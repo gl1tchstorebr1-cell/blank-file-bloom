@@ -59,15 +59,15 @@ function CuponsPage() {
       <AdminCard className="overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-surface-2 text-left"><tr>
-            <Th>Código</Th><Th>Desconto</Th><Th>Usos</Th><Th>Validade</Th><Th>Status</Th><Th />
+            <Th>Código</Th><Th>Desconto</Th><Th hide>Usos</Th><Th hide>Validade</Th><Th>Status</Th><Th />
           </tr></thead>
           <tbody>
             {coupons.map((c) => (
               <tr key={c.id} className="border-t border-border">
                 <Td><span className="font-mono font-bold text-primary">{c.code}</span></Td>
                 <Td className="font-mono">{c.discount_type === "percentage" ? `${c.discount_value}%` : fmtBRL(c.discount_value)}</Td>
-                <Td className="font-mono text-xs">{c.total_used} / {c.max_uses || "∞"}</Td>
-                <Td className="text-xs text-muted-foreground">{c.valid_until ? fmtDate(c.valid_until) : "Sem expiração"}</Td>
+                <Td hide className="font-mono text-xs">{c.total_used} / {c.max_uses || "∞"}</Td>
+                <Td hide className="text-xs text-muted-foreground">{c.valid_until ? fmtDate(c.valid_until) : "Sem expiração"}</Td>
                 <Td><Badge tone={c.is_active ? "success" : "muted"}>{c.is_active ? "Ativo" : "Inativo"}</Badge></Td>
                 <Td>
                   <Button size="icon" variant="ghost" onClick={() => setEditing(c)}><Edit2 className="size-4" /></Button>

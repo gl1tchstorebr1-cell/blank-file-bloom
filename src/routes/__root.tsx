@@ -121,7 +121,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <PageTransition variant="fade">
+      <PageTransition variant="auto">
         <Outlet />
       </PageTransition>
       <Toaster

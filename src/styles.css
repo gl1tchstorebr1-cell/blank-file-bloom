@@ -116,7 +116,8 @@
   body { min-width: 0; }
   img, svg, video, canvas, iframe { max-width: 100%; height: auto; }
   /* Quebra palavras longas (URLs, keys) sem estourar layout */
-  p, h1, h2, h3, h4, li, span, code { overflow-wrap: anywhere; }
+  p, h1, h2, h3, h4, li, span { overflow-wrap: break-word; }
+  code, pre { overflow-wrap: anywhere; word-break: break-word; }
   h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
   code, pre, .font-mono { font-family: var(--font-mono); overflow-wrap: break-word; }
 

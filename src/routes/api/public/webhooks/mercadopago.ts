@@ -25,26 +25,24 @@ export const Route = createFileRoute("/api/public/webhooks/mercadopago")({
 
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-          // Lê access token e webhook secret
-          const { data: cfgRow } = await supabaseAdmin
-            .from("settings").select("value").eq("key", "mercadopago").maybeSingle();
-          const cfg = (cfgRow?.value ?? {}) as { access_token?: string; webhook_secret?: string };
-          if (!cfg.access_token) {
-            console.error("[mp-webhook] access_token não configurado");
+          const accessToken = process.env.MERCADOPAGO_ACCESS_TOKEN;
+          if (!accessToken) {
+            console.error("[mp-webhook] MERCADOPAGO_ACCESS_TOKEN não configurado");
             return new Response("Not configured", { status: 503 });
           }
 
           // Valida assinatura simples (se configurada)
-          if (cfg.webhook_secret) {
+          const webhookSecret = process.env.MERCADOPAGO_WEBHOOK_SECRET;
+          if (webhookSecret) {
             const got = request.headers.get("x-webhook-secret");
-            if (got !== cfg.webhook_secret) {
+            if (got !== webhookSecret) {
               return new Response("Invalid signature", { status: 401 });
             }
           }
 
           // Busca o pagamento na API do MP
           const mpRes = await fetch(`https://api.mercadopago.com/v1/payments/${paymentId}`, {
-            headers: { Authorization: `Bearer ${cfg.access_token}` },
+            headers: { Authorization: `Bearer ${accessToken}` },
           });
           if (!mpRes.ok) {
             console.error("[mp-webhook] MP API", mpRes.status);

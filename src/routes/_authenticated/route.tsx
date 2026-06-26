@@ -109,14 +109,15 @@ function AuthLayout() {
           const Icon = item.icon;
           const active = pathname === item.to;
           return (
-            <Link key={item.to} to={item.to} className={`flex flex-col items-center justify-center py-2.5 text-[10px] ${active ? "text-primary" : "text-muted-foreground"}`}>
-              <Icon className="size-5 mb-0.5" />
-              {item.label.split(" ")[0]}
-              {active && <span className="absolute top-1 size-1 rounded-full bg-primary" />}
+            <Link key={item.to} to={item.to} className={`relative flex flex-col items-center justify-center py-2 px-0.5 text-[9px] leading-tight text-center truncate ${active ? "text-primary" : "text-muted-foreground"}`}>
+              <Icon className="size-[18px] mb-0.5 shrink-0" />
+              <span className="max-w-full truncate">{item.label.split(" ")[0]}</span>
+              {active && <span className="absolute top-1 right-1/2 translate-x-1/2 size-1 rounded-full bg-primary" />}
             </Link>
           );
         })}
       </nav>
+
     </div>
   );
 }

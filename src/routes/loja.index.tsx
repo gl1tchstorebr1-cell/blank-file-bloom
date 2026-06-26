@@ -113,7 +113,7 @@ function StoreHome() {
               </div>
               <span className="text-sm font-medium text-primary">Estamos online</span>
             </div>
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl lg:max-w-2xl font-bold mb-3 leading-[1.05]">
+            <h1 className="font-display text-[clamp(2rem,9vw,4.5rem)] sm:text-6xl lg:text-7xl lg:max-w-2xl font-bold mb-3 leading-[1.05]">
               <DecryptedText
                 text="A Melhor Loja de Produtos Digitais"
                 animateOn="view"

@@ -85,17 +85,17 @@ function SuportePage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-surface-2 text-left"><tr>
-                <Th>Código</Th><Th>Produto</Th><Th>Tipo</Th><Th>Prioridade</Th><Th>Status</Th><Th>Aberto em</Th>
+                <Th>Código</Th><Th>Produto</Th><Th hide>Tipo</Th><Th hide>Prioridade</Th><Th>Status</Th><Th hide>Aberto em</Th>
               </tr></thead>
               <tbody>
                 {filtered.map((t) => (
                   <tr key={t.id} className="border-t border-border hover:bg-surface-2/50 cursor-pointer">
                     <Td><Link to="/admin/suporte/$id" params={{ id: t.id }} className="font-mono text-xs text-primary hover:underline">{t.ticket_code}</Link></Td>
                     <Td>{t.product ?? "—"}</Td>
-                    <Td className="text-xs text-muted-foreground">{t.issue_type ?? "—"}</Td>
-                    <Td>{t.priority === "urgent" ? <Badge tone="destructive">URGENTE</Badge> : <Badge tone="muted">Normal</Badge>}</Td>
+                    <Td hide className="text-xs text-muted-foreground">{t.issue_type ?? "—"}</Td>
+                    <Td hide>{t.priority === "urgent" ? <Badge tone="destructive">URGENTE</Badge> : <Badge tone="muted">Normal</Badge>}</Td>
                     <Td><StatusBadge status={t.status} /></Td>
-                    <Td className="text-xs text-muted-foreground">{fmtDateTime(t.created_at)}</Td>
+                    <Td hide className="text-xs text-muted-foreground">{fmtDateTime(t.created_at)}</Td>
                   </tr>
                 ))}
                 {!filtered.length && <tr><td colSpan={6} className="text-center py-12 text-sm text-muted-foreground">Nenhum ticket</td></tr>}
@@ -108,5 +108,5 @@ function SuportePage() {
   );
 }
 
-function Th({ children }: { children?: React.ReactNode }) { return <th className="px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">{children}</th>; }
-function Td({ children, className = "" }: { children?: React.ReactNode; className?: string }) { return <td className={`px-4 py-3 ${className}`}>{children}</td>; }
+function Th({ children, hide }: { children?: React.ReactNode; hide?: boolean }) { return <th className={`px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground ${hide ? "hidden md:table-cell" : ""}`}>{children}</th>; }
+function Td({ children, className = "", hide }: { children?: React.ReactNode; className?: string; hide?: boolean }) { return <td className={`px-4 py-3 ${hide ? "hidden md:table-cell" : ""} ${className}`}>{children}</td>; }

@@ -121,7 +121,7 @@ function KeysPage() {
             <thead className="bg-surface-2 text-left">
               <tr>
                 <Th><input type="checkbox" checked={selected.length === filtered.length && filtered.length > 0} onChange={(e) => setSelected(e.target.checked ? filtered.map((k) => k.id) : [])} /></Th>
-                <Th>Produto</Th><Th>Tipo</Th><Th>Conteúdo</Th><Th>Status</Th><Th>Criada em</Th><Th />
+                <Th>Produto</Th><Th hide>Tipo</Th><Th hide>Conteúdo</Th><Th>Status</Th><Th hide>Criada em</Th><Th />
               </tr>
             </thead>
             <tbody>
@@ -129,12 +129,12 @@ function KeysPage() {
                 <tr key={k.id} className="border-t border-border hover:bg-surface-2/50">
                   <Td><input type="checkbox" checked={selected.includes(k.id)} onChange={(e) => setSelected(e.target.checked ? [...selected, k.id] : selected.filter((id) => id !== k.id))} /></Td>
                   <Td className="text-xs">{productMap[k.product_id]?.name ?? "—"}</Td>
-                  <Td><Badge tone="primary">{k.key_type}</Badge></Td>
-                  <Td className="font-mono text-xs text-muted-foreground truncate max-w-[260px]">
+                  <Td hide><Badge tone="primary">{k.key_type}</Badge></Td>
+                  <Td hide className="font-mono text-xs text-muted-foreground truncate max-w-[260px]">
                     {k.serial_key || (k.login ? `${k.login} / ••••••` : k.link_url) || "—"}
                   </Td>
                   <Td><StatusBadge status={k.status} /></Td>
-                  <Td className="text-xs text-muted-foreground">{fmtDate(k.created_at)}</Td>
+                  <Td hide className="text-xs text-muted-foreground">{fmtDate(k.created_at)}</Td>
                   <Td><Button size="icon" variant="ghost" onClick={() => { if (confirm("Excluir?")) bulkDelete.mutate([k.id]); }}><Trash2 className="size-4 text-destructive" /></Button></Td>
                 </tr>
               ))}
@@ -150,8 +150,8 @@ function KeysPage() {
   );
 }
 
-function Th({ children }: { children?: React.ReactNode }) { return <th className="px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">{children}</th>; }
-function Td({ children, className = "" }: { children?: React.ReactNode; className?: string }) { return <td className={`px-4 py-3 ${className}`}>{children}</td>; }
+function Th({ children, hide }: { children?: React.ReactNode; hide?: boolean }) { return <th className={`px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground ${hide ? "hidden md:table-cell" : ""}`}>{children}</th>; }
+function Td({ children, className = "", hide }: { children?: React.ReactNode; className?: string; hide?: boolean }) { return <td className={`px-4 py-3 ${hide ? "hidden md:table-cell" : ""} ${className}`}>{children}</td>; }
 
 function AddKeysModal({ products, adminId, onClose, onSaved }: { products: { id: string; name: string; delivery_type: string }[]; adminId: string; onClose: () => void; onSaved: () => void }) {
   const [productId, setProductId] = useState(products[0]?.id ?? "");

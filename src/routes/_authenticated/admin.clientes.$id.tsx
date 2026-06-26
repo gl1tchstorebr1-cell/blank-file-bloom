@@ -57,7 +57,7 @@ function ClienteDetalhePage() {
         {tab === "orders" && (
           <table className="w-full text-sm">
             <thead className="bg-surface-2 text-left"><tr>
-              <Th>Código</Th><Th>Produto</Th><Th>Valor</Th><Th>Status</Th><Th>Data</Th>
+              <Th>Código</Th><Th>Produto</Th><Th>Valor</Th><Th>Status</Th><Th hide>Data</Th>
             </tr></thead>
             <tbody>
               {data.orders.map((o) => (
@@ -66,7 +66,7 @@ function ClienteDetalhePage() {
                   <Td>{o.product_name}</Td>
                   <Td className="font-mono text-success">{fmtBRL(o.amount_paid)}</Td>
                   <Td><StatusBadge status={o.status} /></Td>
-                  <Td className="text-xs text-muted-foreground">{fmtDateTime(o.created_at)}</Td>
+                  <Td hide className="text-xs text-muted-foreground">{fmtDateTime(o.created_at)}</Td>
                 </tr>
               ))}
               {!data.orders.length && <tr><td colSpan={5} className="text-center py-8 text-sm text-muted-foreground">Sem pedidos</td></tr>}
@@ -76,15 +76,15 @@ function ClienteDetalhePage() {
         {tab === "keys" && (
           <table className="w-full text-sm">
             <thead className="bg-surface-2 text-left"><tr>
-              <Th>Produto</Th><Th>Tipo</Th><Th>Conteúdo</Th><Th>Criada em</Th>
+              <Th>Produto</Th><Th hide>Tipo</Th><Th>Conteúdo</Th><Th hide>Criada em</Th>
             </tr></thead>
             <tbody>
               {data.keys.map((k) => (
                 <tr key={k.id} className="border-t border-border">
                   <Td>{k.product_name}</Td>
-                  <Td className="text-xs">{k.key_type}</Td>
+                  <Td hide className="text-xs">{k.key_type}</Td>
                   <Td className="font-mono text-xs text-muted-foreground truncate max-w-[200px]">{k.serial_key || k.login || "—"}</Td>
-                  <Td className="text-xs text-muted-foreground">{fmtDateTime(k.created_at)}</Td>
+                  <Td hide className="text-xs text-muted-foreground">{fmtDateTime(k.created_at)}</Td>
                 </tr>
               ))}
               {!data.keys.length && <tr><td colSpan={4} className="text-center py-8 text-sm text-muted-foreground">Sem keys</td></tr>}
@@ -94,7 +94,7 @@ function ClienteDetalhePage() {
         {tab === "tickets" && (
           <table className="w-full text-sm">
             <thead className="bg-surface-2 text-left"><tr>
-              <Th>Código</Th><Th>Produto</Th><Th>Status</Th><Th>Aberto em</Th>
+              <Th>Código</Th><Th>Produto</Th><Th>Status</Th><Th hide>Aberto em</Th>
             </tr></thead>
             <tbody>
               {data.tickets.map((t) => (
@@ -102,7 +102,7 @@ function ClienteDetalhePage() {
                   <Td><Link to="/admin/suporte/$id" params={{ id: t.id }} className="font-mono text-xs text-primary hover:underline">{t.ticket_code}</Link></Td>
                   <Td>{t.product ?? "—"}</Td>
                   <Td><StatusBadge status={t.status} /></Td>
-                  <Td className="text-xs text-muted-foreground">{fmtDateTime(t.created_at)}</Td>
+                  <Td hide className="text-xs text-muted-foreground">{fmtDateTime(t.created_at)}</Td>
                 </tr>
               ))}
               {!data.tickets.length && <tr><td colSpan={4} className="text-center py-8 text-sm text-muted-foreground">Sem tickets</td></tr>}
@@ -114,5 +114,5 @@ function ClienteDetalhePage() {
   );
 }
 
-function Th({ children }: { children?: React.ReactNode }) { return <th className="px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">{children}</th>; }
-function Td({ children, className = "" }: { children?: React.ReactNode; className?: string }) { return <td className={`px-4 py-3 ${className}`}>{children}</td>; }
+function Th({ children, hide }: { children?: React.ReactNode; hide?: boolean }) { return <th className={`px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground ${hide ? "hidden md:table-cell" : ""}`}>{children}</th>; }
+function Td({ children, className = "", hide }: { children?: React.ReactNode; className?: string; hide?: boolean }) { return <td className={`px-4 py-3 ${hide ? "hidden md:table-cell" : ""} ${className}`}>{children}</td>; }

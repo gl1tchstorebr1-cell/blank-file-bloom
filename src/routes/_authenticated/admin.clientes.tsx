@@ -51,7 +51,7 @@ function ClientesPage() {
           <table className="w-full text-sm">
             <thead className="bg-surface-2 text-left">
               <tr>
-                <Th>Cliente</Th><Th>Cadastro</Th><Th>Pedidos</Th><Th>Total gasto</Th><Th>Último pedido</Th><Th />
+                <Th>Cliente</Th><Th hide>Cadastro</Th><Th hide>Pedidos</Th><Th>Total gasto</Th><Th hide>Último pedido</Th><Th />
               </tr>
             </thead>
             <tbody>
@@ -62,16 +62,16 @@ function ClientesPage() {
                       <div className="size-9 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-semibold text-sm">
                         {(c.full_name ?? "?").charAt(0).toUpperCase()}
                       </div>
-                      <div>
-                        <p className="font-medium">{c.full_name || "Sem nome"}</p>
+                      <div className="min-w-0">
+                        <p className="font-medium truncate">{c.full_name || "Sem nome"}</p>
                         <p className="text-xs text-muted-foreground font-mono">{c.id.slice(0, 8)}…</p>
                       </div>
                     </div>
                   </Td>
-                  <Td className="text-xs text-muted-foreground">{fmtDate(c.created_at)}</Td>
-                  <Td className="font-mono">{c.ordersCount}</Td>
+                  <Td hide className="text-xs text-muted-foreground">{fmtDate(c.created_at)}</Td>
+                  <Td hide className="font-mono">{c.ordersCount}</Td>
                   <Td className="font-mono text-success">{fmtBRL(c.totalSpent)}</Td>
-                  <Td className="text-xs text-muted-foreground">{c.lastOrder ? fmtDate(c.lastOrder) : "—"}</Td>
+                  <Td hide className="text-xs text-muted-foreground">{c.lastOrder ? fmtDate(c.lastOrder) : "—"}</Td>
                   <Td>
                     <div className="flex gap-1">
                       <Button size="icon" variant="ghost" asChild>
@@ -91,5 +91,5 @@ function ClientesPage() {
   );
 }
 
-function Th({ children }: { children?: React.ReactNode }) { return <th className="px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">{children}</th>; }
-function Td({ children, className = "" }: { children?: React.ReactNode; className?: string }) { return <td className={`px-4 py-3 ${className}`}>{children}</td>; }
+function Th({ children, hide }: { children?: React.ReactNode; hide?: boolean }) { return <th className={`px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground ${hide ? "hidden md:table-cell" : ""}`}>{children}</th>; }
+function Td({ children, className = "", hide }: { children?: React.ReactNode; className?: string; hide?: boolean }) { return <td className={`px-4 py-3 ${hide ? "hidden md:table-cell" : ""} ${className}`}>{children}</td>; }

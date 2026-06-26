@@ -59,15 +59,15 @@ function CuponsPage() {
       <AdminCard className="overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-surface-2 text-left"><tr>
-            <Th>Código</Th><Th>Desconto</Th><Th>Usos</Th><Th>Validade</Th><Th>Status</Th><Th />
+            <Th>Código</Th><Th>Desconto</Th><Th hide>Usos</Th><Th hide>Validade</Th><Th>Status</Th><Th />
           </tr></thead>
           <tbody>
             {coupons.map((c) => (
               <tr key={c.id} className="border-t border-border">
                 <Td><span className="font-mono font-bold text-primary">{c.code}</span></Td>
                 <Td className="font-mono">{c.discount_type === "percentage" ? `${c.discount_value}%` : fmtBRL(c.discount_value)}</Td>
-                <Td className="font-mono text-xs">{c.total_used} / {c.max_uses || "∞"}</Td>
-                <Td className="text-xs text-muted-foreground">{c.valid_until ? fmtDate(c.valid_until) : "Sem expiração"}</Td>
+                <Td hide className="font-mono text-xs">{c.total_used} / {c.max_uses || "∞"}</Td>
+                <Td hide className="text-xs text-muted-foreground">{c.valid_until ? fmtDate(c.valid_until) : "Sem expiração"}</Td>
                 <Td><Badge tone={c.is_active ? "success" : "muted"}>{c.is_active ? "Ativo" : "Inativo"}</Badge></Td>
                 <Td>
                   <Button size="icon" variant="ghost" onClick={() => setEditing(c)}><Edit2 className="size-4" /></Button>
@@ -116,5 +116,5 @@ function CuponsPage() {
   );
 }
 
-function Th({ children }: { children?: React.ReactNode }) { return <th className="px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">{children}</th>; }
-function Td({ children, className = "" }: { children?: React.ReactNode; className?: string }) { return <td className={`px-4 py-3 ${className}`}>{children}</td>; }
+function Th({ children, hide }: { children?: React.ReactNode; hide?: boolean }) { return <th className={`px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground ${hide ? "hidden md:table-cell" : ""}`}>{children}</th>; }
+function Td({ children, className = "", hide }: { children?: React.ReactNode; className?: string; hide?: boolean }) { return <td className={`px-4 py-3 ${hide ? "hidden md:table-cell" : ""} ${className}`}>{children}</td>; }

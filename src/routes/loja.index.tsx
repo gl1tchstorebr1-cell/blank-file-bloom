@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   Search,
@@ -250,13 +250,54 @@ function StatCard({
   return (
     <div className="bg-white/5 backdrop-blur-sm border border-white/10 hover:border-primary/40 rounded-xl p-4 flex items-center justify-between transition-all duration-300 hover:shadow-lg hover:shadow-primary/10">
       <div>
-        <p className="font-display text-2xl font-bold">{value}</p>
+        <p className="font-display text-2xl font-bold tabular-nums">
+          <CountUp value={value} />
+        </p>
         <p className="text-sm text-muted-foreground">{label}</p>
       </div>
       <div className={`w-10 h-10 ${bg} rounded-lg flex items-center justify-center`}>
         <Icon className={`w-5 h-5 ${color}`} />
       </div>
     </div>
+  );
+}
+
+function CountUp({ value, duration = 900 }: { value: string; duration?: number }) {
+  // Extrai prefixo (ex: "+"), número e sufixo (ex: "k")
+  const match = value.match(/^([^\d.,-]*)([\d.,]+)(.*)$/);
+  const prefix = match?.[1] ?? "";
+  const numStr = match?.[2] ?? "0";
+  const suffix = match?.[3] ?? "";
+  const target = parseFloat(numStr.replace(",", "."));
+  const decimals = numStr.includes(".") || numStr.includes(",") ? (numStr.split(/[.,]/)[1]?.length ?? 0) : 0;
+
+  const [display, setDisplay] = useState(0);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!isFinite(target)) {
+      setDisplay(target);
+      return;
+    }
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplay(target * eased);
+      if (t < 1) rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [target, duration]);
+
+  return (
+    <>
+      {prefix}
+      {display.toFixed(decimals)}
+      {suffix}
+    </>
   );
 }
 

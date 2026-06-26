@@ -79,7 +79,7 @@ function PedidosPage() {
           <table className="w-full text-sm">
             <thead className="bg-surface-2 text-left">
               <tr>
-                <Th>Código</Th><Th>Produto</Th><Th>Valor</Th><Th>Pagamento</Th><Th>Data</Th><Th>Status</Th><Th />
+                <Th>Código</Th><Th>Produto</Th><Th hide>Valor</Th><Th hide>Pagamento</Th><Th hide>Data</Th><Th>Status</Th><Th />
               </tr>
             </thead>
             <tbody>
@@ -87,9 +87,9 @@ function PedidosPage() {
                 <tr key={o.id} className="border-t border-border hover:bg-surface-2/50">
                   <Td><span className="font-mono text-primary text-xs">{o.order_code}</span></Td>
                   <Td>{o.product_name}</Td>
-                  <Td><span className="font-mono text-success">{fmtBRL(o.amount_paid)}</span></Td>
-                  <Td className="text-xs text-muted-foreground">{o.payment_method ?? "—"}</Td>
-                  <Td className="text-xs text-muted-foreground">{fmtDateTime(o.created_at)}</Td>
+                  <Td hide><span className="font-mono text-success">{fmtBRL(o.amount_paid)}</span></Td>
+                  <Td hide className="text-xs text-muted-foreground">{o.payment_method ?? "—"}</Td>
+                  <Td hide className="text-xs text-muted-foreground">{fmtDateTime(o.created_at)}</Td>
                   <Td><StatusBadge status={o.status} /></Td>
                   <Td><Button size="icon" variant="ghost" onClick={() => setSelectedOrder(o.id)}><Eye className="size-4" /></Button></Td>
                 </tr>
@@ -111,8 +111,8 @@ function PedidosPage() {
   );
 }
 
-function Th({ children }: { children?: React.ReactNode }) {
-  return <th className="px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">{children}</th>;
+function Th({ children, hide }: { children?: React.ReactNode; hide?: boolean }) {
+  return <th className={`px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground ${hide ? "hidden md:table-cell" : ""}`}>{children}</th>;
 }
 function Td({ children, className = "" }: { children?: React.ReactNode; className?: string }) {
   return <td className={`px-4 py-3 ${className}`}>{children}</td>;

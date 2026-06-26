@@ -42,7 +42,7 @@ export const Route = createFileRoute("/api/public/webhooks/mercadopago")({
 
           // Busca o pagamento na API do MP
           const mpRes = await fetch(`https://api.mercadopago.com/v1/payments/${paymentId}`, {
-            headers: { Authorization: `Bearer ${cfg.access_token}` },
+            headers: { Authorization: `Bearer ${accessToken}` },
           });
           if (!mpRes.ok) {
             console.error("[mp-webhook] MP API", mpRes.status);

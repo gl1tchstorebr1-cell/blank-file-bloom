@@ -4,7 +4,7 @@ import { ChevronRight, FileText, ArrowLeft, Rocket, CreditCard, Key, Shield, Lif
 import { supabase } from "@/integrations/supabase/client";
 import TextType from "@/components/text-type";
 
-export const Route = createFileRoute("/ajuda/$category")({
+export const Route = createFileRoute("/ajuda/$category/")({
   ssr: false,
   component: CategoryPage,
   notFoundComponent: () => (

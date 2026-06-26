@@ -262,7 +262,7 @@ function StatCard({
   );
 }
 
-function CountUp({ value, duration = 900 }: { value: string; duration?: number }) {
+function CountUp({ value, duration = 2200 }: { value: string; duration?: number }) {
   // Extrai prefixo (ex: "+"), número e sufixo (ex: "k")
   const match = value.match(/^([^\d.,-]*)([\d.,]+)(.*)$/);
   const prefix = match?.[1] ?? "";

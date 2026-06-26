@@ -114,8 +114,8 @@ function PedidosPage() {
 function Th({ children, hide }: { children?: React.ReactNode; hide?: boolean }) {
   return <th className={`px-4 py-3 text-[10px] uppercase tracking-wider font-semibold text-muted-foreground ${hide ? "hidden md:table-cell" : ""}`}>{children}</th>;
 }
-function Td({ children, className = "" }: { children?: React.ReactNode; className?: string }) {
-  return <td className={`px-4 py-3 ${className}`}>{children}</td>;
+function Td({ children, className = "", hide }: { children?: React.ReactNode; className?: string; hide?: boolean }) {
+  return <td className={`px-4 py-3 ${hide ? "hidden md:table-cell" : ""} ${className}`}>{children}</td>;
 }
 
 function OrderDrawer({ orderId, onClose, onStatusChange }: { orderId: string; onClose: () => void; onStatusChange: (s: string) => void }) {

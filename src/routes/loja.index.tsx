@@ -13,6 +13,7 @@ import {
   TrendingDown,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import DecryptedText from "@/components/decrypted-text";
 import { priceBRL } from "@/components/storefront/storefront-layout";
 import { addToCart } from "@/lib/cart-store";
 

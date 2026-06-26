@@ -113,7 +113,15 @@ function StoreHome() {
               <span className="text-sm font-medium text-primary">Estamos online</span>
             </div>
             <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl lg:max-w-2xl font-bold mb-3 leading-[1.05]">
-              A <span className="text-primary">Melhor Loja</span> de Produtos Digitais
+              <DecryptedText
+                text="A Melhor Loja de Produtos Digitais"
+                animateOn="view"
+                sequential
+                revealDirection="start"
+                speed={45}
+                className="text-foreground"
+                encryptedClassName="text-primary/70"
+              />
             </h1>
             <p className="text-muted-foreground lg:text-lg lg:max-w-lg leading-relaxed">
               A <strong>Gl1tch Store</strong> é referência em produtos digitais com os{" "}

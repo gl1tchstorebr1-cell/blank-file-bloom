@@ -18,6 +18,7 @@ import { Route as LojaIndexRouteImport } from './routes/loja.index'
 import { Route as AjudaIndexRouteImport } from './routes/ajuda.index'
 import { Route as LojaCheckoutRouteImport } from './routes/loja.checkout'
 import { Route as LojaCarrinhoRouteImport } from './routes/loja.carrinho'
+import { Route as AjudaCategoryRouteImport } from './routes/ajuda.$category'
 import { Route as AuthenticatedTimelineRouteImport } from './routes/_authenticated/timeline'
 import { Route as AuthenticatedSuporteRouteImport } from './routes/_authenticated/suporte'
 import { Route as AuthenticatedPedidosRouteImport } from './routes/_authenticated/pedidos'
@@ -100,6 +101,11 @@ const LojaCarrinhoRoute = LojaCarrinhoRouteImport.update({
   path: '/carrinho',
   getParentRoute: () => LojaRoute,
 } as any)
+const AjudaCategoryRoute = AjudaCategoryRouteImport.update({
+  id: '/$category',
+  path: '/$category',
+  getParentRoute: () => AjudaRoute,
+} as any)
 const AuthenticatedTimelineRoute = AuthenticatedTimelineRouteImport.update({
   id: '/timeline',
   path: '/timeline',
@@ -137,9 +143,9 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AjudaCategoryIndexRoute = AjudaCategoryIndexRouteImport.update({
-  id: '/$category/',
-  path: '/$category/',
-  getParentRoute: () => AjudaRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AjudaCategoryRoute,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
@@ -152,9 +158,9 @@ const LojaProdutoSlugRoute = LojaProdutoSlugRouteImport.update({
   getParentRoute: () => LojaRoute,
 } as any)
 const AjudaCategoryArticleRoute = AjudaCategoryArticleRouteImport.update({
-  id: '/$category/$article',
-  path: '/$category/$article',
-  getParentRoute: () => AjudaRoute,
+  id: '/$article',
+  path: '/$article',
+  getParentRoute: () => AjudaCategoryRoute,
 } as any)
 const AuthenticatedAdminTrocasRoute =
   AuthenticatedAdminTrocasRouteImport.update({
@@ -322,6 +328,7 @@ export interface FileRoutesByFullPath {
   '/pedidos': typeof AuthenticatedPedidosRoute
   '/suporte': typeof AuthenticatedSuporteRoute
   '/timeline': typeof AuthenticatedTimelineRoute
+  '/ajuda/$category': typeof AjudaCategoryRouteWithChildren
   '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/checkout': typeof LojaCheckoutRoute
   '/ajuda/': typeof AjudaIndexRoute
@@ -415,6 +422,7 @@ export interface FileRoutesById {
   '/_authenticated/pedidos': typeof AuthenticatedPedidosRoute
   '/_authenticated/suporte': typeof AuthenticatedSuporteRoute
   '/_authenticated/timeline': typeof AuthenticatedTimelineRoute
+  '/ajuda/$category': typeof AjudaCategoryRouteWithChildren
   '/loja/carrinho': typeof LojaCarrinhoRoute
   '/loja/checkout': typeof LojaCheckoutRoute
   '/ajuda/': typeof AjudaIndexRoute
@@ -464,6 +472,7 @@ export interface FileRouteTypes {
     | '/pedidos'
     | '/suporte'
     | '/timeline'
+    | '/ajuda/$category'
     | '/loja/carrinho'
     | '/loja/checkout'
     | '/ajuda/'
@@ -556,6 +565,7 @@ export interface FileRouteTypes {
     | '/_authenticated/pedidos'
     | '/_authenticated/suporte'
     | '/_authenticated/timeline'
+    | '/ajuda/$category'
     | '/loja/carrinho'
     | '/loja/checkout'
     | '/ajuda/'
@@ -667,6 +677,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LojaCarrinhoRouteImport
       parentRoute: typeof LojaRoute
     }
+    '/ajuda/$category': {
+      id: '/ajuda/$category'
+      path: '/$category'
+      fullPath: '/ajuda/$category'
+      preLoaderRoute: typeof AjudaCategoryRouteImport
+      parentRoute: typeof AjudaRoute
+    }
     '/_authenticated/timeline': {
       id: '/_authenticated/timeline'
       path: '/timeline'
@@ -718,10 +735,10 @@ declare module '@tanstack/react-router' {
     }
     '/ajuda/$category/': {
       id: '/ajuda/$category/'
-      path: '/$category'
+      path: '/'
       fullPath: '/ajuda/$category/'
       preLoaderRoute: typeof AjudaCategoryIndexRouteImport
-      parentRoute: typeof AjudaRoute
+      parentRoute: typeof AjudaCategoryRoute
     }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
@@ -739,10 +756,10 @@ declare module '@tanstack/react-router' {
     }
     '/ajuda/$category/$article': {
       id: '/ajuda/$category/$article'
-      path: '/$category/$article'
+      path: '/$article'
       fullPath: '/ajuda/$category/$article'
       preLoaderRoute: typeof AjudaCategoryArticleRouteImport
-      parentRoute: typeof AjudaRoute
+      parentRoute: typeof AjudaCategoryRoute
     }
     '/_authenticated/admin/trocas': {
       id: '/_authenticated/admin/trocas'
@@ -1036,16 +1053,28 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
-interface AjudaRouteChildren {
-  AjudaIndexRoute: typeof AjudaIndexRoute
+interface AjudaCategoryRouteChildren {
   AjudaCategoryArticleRoute: typeof AjudaCategoryArticleRoute
   AjudaCategoryIndexRoute: typeof AjudaCategoryIndexRoute
 }
 
-const AjudaRouteChildren: AjudaRouteChildren = {
-  AjudaIndexRoute: AjudaIndexRoute,
+const AjudaCategoryRouteChildren: AjudaCategoryRouteChildren = {
   AjudaCategoryArticleRoute: AjudaCategoryArticleRoute,
   AjudaCategoryIndexRoute: AjudaCategoryIndexRoute,
+}
+
+const AjudaCategoryRouteWithChildren = AjudaCategoryRoute._addFileChildren(
+  AjudaCategoryRouteChildren,
+)
+
+interface AjudaRouteChildren {
+  AjudaCategoryRoute: typeof AjudaCategoryRouteWithChildren
+  AjudaIndexRoute: typeof AjudaIndexRoute
+}
+
+const AjudaRouteChildren: AjudaRouteChildren = {
+  AjudaCategoryRoute: AjudaCategoryRouteWithChildren,
+  AjudaIndexRoute: AjudaIndexRoute,
 }
 
 const AjudaRouteWithChildren = AjudaRoute._addFileChildren(AjudaRouteChildren)

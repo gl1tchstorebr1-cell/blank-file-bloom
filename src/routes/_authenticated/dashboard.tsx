@@ -94,23 +94,43 @@ function Dashboard() {
           </Link>
         </div>
         {data?.orders.length ? (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="text-xs text-muted-foreground uppercase tracking-wider">
-                <tr><th className="text-left py-2">Produto</th><th className="text-left">Data</th><th className="text-left">Status</th><th className="text-right">Valor</th></tr>
-              </thead>
-              <tbody>
-                {data.orders.slice(0, 5).map((o) => (
-                  <tr key={o.id} className="border-t border-border">
-                    <td className="py-3 font-medium">{o.product_name}</td>
-                    <td className="text-muted-foreground">{new Date(o.created_at).toLocaleDateString("pt-BR")}</td>
-                    <td><StatusBadge status={o.status} /></td>
-                    <td className="text-right font-mono text-success">R$ {Number(o.amount_paid).toFixed(2)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <>
+            {/* Mobile: cards empilháveis (tabela em telas pequenas fica ilegível) */}
+            <ul className="md:hidden space-y-2">
+              {data.orders.slice(0, 5).map((o) => (
+                <li key={o.id} className="rounded-lg border border-border bg-surface-2/50 p-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-medium truncate">{o.product_name}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {new Date(o.created_at).toLocaleDateString("pt-BR")}
+                      </p>
+                    </div>
+                    <span className="font-mono text-success text-sm shrink-0">R$ {Number(o.amount_paid).toFixed(2)}</span>
+                  </div>
+                  <div className="mt-2"><StatusBadge status={o.status} /></div>
+                </li>
+              ))}
+            </ul>
+            {/* Desktop: tabela tradicional */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="text-xs text-muted-foreground uppercase tracking-wider">
+                  <tr><th className="text-left py-2">Produto</th><th className="text-left">Data</th><th className="text-left">Status</th><th className="text-right">Valor</th></tr>
+                </thead>
+                <tbody>
+                  {data.orders.slice(0, 5).map((o) => (
+                    <tr key={o.id} className="border-t border-border">
+                      <td className="py-3 font-medium">{o.product_name}</td>
+                      <td className="text-muted-foreground">{new Date(o.created_at).toLocaleDateString("pt-BR")}</td>
+                      <td><StatusBadge status={o.status} /></td>
+                      <td className="text-right font-mono text-success">R$ {Number(o.amount_paid).toFixed(2)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         ) : (
           <EmptyState text="Você ainda não fez nenhum pedido." />
         )}

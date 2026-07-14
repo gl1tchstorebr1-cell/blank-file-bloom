@@ -103,19 +103,32 @@ function AuthLayout() {
         </main>
       </div>
 
-      {/* Mobile bottom nav */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-sidebar border-t border-border grid grid-cols-7">
-        {NAV.map((item) => {
+      {/* Mobile bottom nav — 4 principais + "Mais" abre o drawer.
+          Mantém alvo de toque ≥ 44px e rótulos legíveis em telas ≥ 320px. */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-sidebar border-t border-border grid grid-cols-5 pb-[env(safe-area-inset-bottom)]">
+        {NAV.slice(0, 4).map((item) => {
           const Icon = item.icon;
           const active = pathname === item.to;
           return (
-            <Link key={item.to} to={item.to} className={`relative flex flex-col items-center justify-center py-2 px-0.5 text-[9px] leading-tight text-center truncate ${active ? "text-primary" : "text-muted-foreground"}`}>
-              <Icon className="size-[18px] mb-0.5 shrink-0" />
-              <span className="max-w-full truncate">{item.label.split(" ")[0]}</span>
+            <Link
+              key={item.to}
+              to={item.to}
+              className={`relative flex flex-col items-center justify-center min-h-11 py-2 text-[11px] leading-none ${active ? "text-primary" : "text-muted-foreground"}`}
+            >
+              <Icon className="size-5 mb-1 shrink-0" />
+              <span className="truncate max-w-full px-1">{item.label.split(" ")[0]}</span>
               {active && <span className="absolute top-1 right-1/2 translate-x-1/2 size-1 rounded-full bg-primary" />}
             </Link>
           );
         })}
+        <button
+          onClick={() => setOpen(true)}
+          className="flex flex-col items-center justify-center min-h-11 py-2 text-[11px] leading-none text-muted-foreground"
+          aria-label="Mais opções"
+        >
+          <Menu className="size-5 mb-1 shrink-0" />
+          <span>Mais</span>
+        </button>
       </nav>
 
     </div>

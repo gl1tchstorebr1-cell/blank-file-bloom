@@ -76,15 +76,15 @@ function CartPage() {
                   <div className="inline-flex items-center border border-border rounded-lg">
                     <button
                       onClick={() => updateQuantity(item.product_id, item.quantity - 1)}
-                      className="size-8 grid place-items-center hover:bg-surface"
+                      className="size-11 grid place-items-center hover:bg-surface"
                       aria-label="Diminuir"
                     >
                       <Minus className="size-3" />
                     </button>
-                    <span className="w-8 text-center text-sm font-semibold">{item.quantity}</span>
+                    <span className="w-10 text-center text-sm font-semibold">{item.quantity}</span>
                     <button
                       onClick={() => updateQuantity(item.product_id, item.quantity + 1)}
-                      className="size-8 grid place-items-center hover:bg-surface"
+                      className="size-11 grid place-items-center hover:bg-surface"
                       aria-label="Aumentar"
                     >
                       <Plus className="size-3" />

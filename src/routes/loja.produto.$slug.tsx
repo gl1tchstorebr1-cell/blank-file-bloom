@@ -135,7 +135,7 @@ function ProductDetail() {
             </span>
           </div>
 
-          <div className="mt-6 grid grid-cols-3 gap-3">
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
             <Feature icon={Zap} title="Entrega" value={product.delivery_type === "manual" ? "Manual" : "Automática"} />
             <Feature icon={ShieldCheck} title="Garantia" value={product.warranty_days ? `${product.warranty_days} dias` : "—"} />
             <Feature icon={Package} title="Dispositivos" value={product.max_devices ? `${product.max_devices}` : "—"} />
@@ -149,25 +149,26 @@ function ProductDetail() {
               </p>
             </div>
           ) : (
-            <div className="mt-6 flex items-center gap-3">
-              <div className="inline-flex items-center border border-border rounded-lg">
+            /* Ação principal: empilha em mobile, lado a lado em ≥sm. Alvos ≥44px. */
+            <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="inline-flex items-center border border-border rounded-lg self-start sm:self-auto">
                 <button
-                  className="size-10 grid place-items-center hover:bg-surface"
+                  className="size-11 grid place-items-center hover:bg-surface"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   aria-label="Diminuir"
                 >
                   <Minus className="size-4" />
                 </button>
-                <span className="w-10 text-center font-semibold">{qty}</span>
+                <span className="w-12 text-center font-semibold">{qty}</span>
                 <button
-                  className="size-10 grid place-items-center hover:bg-surface"
+                  className="size-11 grid place-items-center hover:bg-surface"
                   onClick={() => setQty((q) => q + 1)}
                   aria-label="Aumentar"
                 >
                   <Plus className="size-4" />
                 </button>
               </div>
-              <Button onClick={handleAdd} size="lg" className="flex-1">
+              <Button onClick={handleAdd} size="lg" className="w-full sm:flex-1">
                 <ShoppingCart className="size-4 mr-2" /> Adicionar ao carrinho
               </Button>
             </div>

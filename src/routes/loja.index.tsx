@@ -131,7 +131,7 @@ function StoreHome() {
             <div className="flex flex-row gap-3 mt-4">
               <a
                 href="#products"
-                className="group inline-flex items-center gap-2 justify-center rounded-md font-semibold bg-primary text-primary-foreground hover:bg-primary/80 h-12 px-6 transition-all active:scale-[0.975]"
+                className="group pop-btn inline-flex items-center gap-2 justify-center rounded-full font-bold bg-primary text-primary-foreground border border-black px-8 py-3 text-[15px]"
               >
                 Ver produtos
                 <ArrowRight className="size-5 group-hover:translate-x-1 transition-transform" />

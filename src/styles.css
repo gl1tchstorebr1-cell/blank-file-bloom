@@ -146,3 +146,20 @@
 a[href*="lovable.dev"][target="_blank"] {
   display: none !important;
 }
+
+/* Pop button - efeito 3D hover/active */
+.pop-btn {
+  box-shadow: 0 0 1px rgb(0 0 0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform: translateY(0);
+  cursor: pointer;
+  outline: none;
+}
+.pop-btn:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 7px 1px rgb(0 0 0);
+}
+.pop-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 1px rgb(0 0 0);
+}

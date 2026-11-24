@@ -11,7 +11,7 @@ import { addToCart } from "@/lib/cart-store";
 export const Route = createFileRoute("/loja/produto/$slug")({
   component: ProductDetail,
   errorComponent: ({ error }) => (
-    <div className="container mx-auto px-4 py-20 text-center text-destructive">{error.message}</div>
+    <div className="container mx-auto px-4 py-20 text-center text-destructive">{error instanceof Error ? error.message : String(error)}</div>
   ),
   notFoundComponent: () => (
     <div className="container mx-auto px-4 py-20 text-center">
